@@ -12,7 +12,7 @@ return new class extends Migration
     {
         Schema::create('product_variants', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->unsignedBigInteger('product_id');
             $table->string('name');
             $table->string('sku')->nullable()->unique();
             $table->string('barcode')->nullable()->unique();

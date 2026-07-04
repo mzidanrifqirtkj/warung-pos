@@ -12,11 +12,10 @@ return new class extends Migration
     {
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('customer_id')->nullable()->constrained()->nullOnDelete();
             $table->unsignedBigInteger('user_id'); // cashier
             $table->string('invoice_no')->unique();
             $table->string('status')->default('pending'); // pending|paid|cancelled|refunded
-            $table->string('payment_method')->default('cash'); // cash|transfer|qris|credit
+            $table->string('payment_method')->default('cash');
             $table->decimal('subtotal', 15, 2)->default(0);
             $table->decimal('discount', 15, 2)->default(0);
             $table->decimal('tax', 15, 2)->default(0);

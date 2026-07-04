@@ -2,8 +2,8 @@
 
 return [
     'models' => [
-        \Spatie\Permission\Models\Permission::class,
-        \Spatie\Permission\Models\Role::class,
+        'permission' => \Spatie\Permission\Models\Permission::class,
+        'role' => \Spatie\Permission\Models\Role::class,
     ],
 
     'table_names' => [

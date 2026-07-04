@@ -12,16 +12,16 @@ return new class extends Migration
     {
         Schema::create('stock_movements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('warehouse_id')->nullable()->constrained()->nullOnDelete();
+            $table->unsignedBigInteger('product_id');
+            $table->unsignedBigInteger('warehouse_id')->nullable();
             $table->unsignedBigInteger('user_id')->nullable();
-            $table->string('type'); // in|out|adjustment|opname
+            $table->string('type');
             $table->integer('quantity');
             $table->integer('stock_before');
             $table->integer('stock_after');
             $table->string('reference')->nullable()->index();
             $table->text('note')->nullable();
-            $table->timestamp('created_at')->useCurrent();
+            $table->timestamps();
 
             $table->index(['product_id', 'created_at']);
         });

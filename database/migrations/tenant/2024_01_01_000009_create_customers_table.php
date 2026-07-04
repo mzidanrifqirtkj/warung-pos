@@ -13,10 +13,11 @@ return new class extends Migration
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('phone')->nullable()->index();
+            $table->string('phone')->nullable()->unique();
             $table->string('email')->nullable();
             $table->text('address')->nullable();
-            $table->decimal('debt_balance', 15, 2)->default(0);
+            $table->decimal('credit_limit', 15, 2)->default(0);
+            $table->integer('points')->default(0);
             $table->timestamps();
             $table->softDeletes();
         });

@@ -14,7 +14,6 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('symbol')->nullable();
-            $table->decimal('base_value', 12, 4)->default(1);
             $table->timestamps();
         });
     }
