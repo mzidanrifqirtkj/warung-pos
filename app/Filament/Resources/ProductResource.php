@@ -25,16 +25,8 @@ class ProductResource extends Resource
             Forms\Components\TextInput::make('name')->required()->maxLength(255),
             Forms\Components\TextInput::make('sku')->required()->maxLength(100)->unique(ignoreRecord: true),
             Forms\Components\TextInput::make('barcode')->maxLength(50),
-            Forms\Components\Select::make('category_id')
-                ->relationship('category', 'name')
-                ->searchable()
-                ->preload(),
-            Forms\Components\Select::make('unit')
-                ->options(['pcs' => 'Pcs', 'kg' => 'Kg', 'dus' => 'Dus', 'lusin' => 'Lusin'])
-                ->default('pcs')
-                ->required(),
-            Forms\Components\TextInput::make('price')->numeric()->prefix('Rp')->required(),
-            Forms\Components\TextInput::make('cost')->numeric()->prefix('Rp')->default(0),
+            Forms\Components\TextInput::make('selling_price')->numeric()->prefix('Rp')->required()->label('Selling Price'),
+            Forms\Components\TextInput::make('cost_price')->numeric()->prefix('Rp')->default(0)->label('Cost Price'),
             Forms\Components\TextInput::make('stock')->numeric()->default(0),
             Forms\Components\TextInput::make('min_stock')->numeric()->default(0)->label('Min Stock'),
             Forms\Components\Textarea::make('description')->columnSpanFull(),
@@ -48,14 +40,11 @@ class ProductResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('sku')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('category.name')->sortable(),
-                Tables\Columns\TextColumn::make('unit'),
-                Tables\Columns\TextColumn::make('price')->money('IDR')->sortable(),
+                Tables\Columns\TextColumn::make('selling_price')->money('IDR')->sortable()->label('Price'),
                 Tables\Columns\TextColumn::make('stock')->sortable(),
                 Tables\Columns\IconColumn::make('is_active')->boolean(),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('category')->relationship('category', 'name'),
                 Tables\Filters\TernaryFilter::make('is_active'),
             ])
             ->actions([

@@ -1,64 +1,69 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
+use App\Models\Product;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class ProductController
+class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): JsonResponse
     {
-        //
+        return response()->json(Product::paginate(20));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): JsonResponse
     {
-        //
+        return response()->json(['message' => 'Use POST /products to create']);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
-        //
+        $data = $request->validate([
+            'name'          => 'required|string|max:255',
+            'sku'           => 'required|string|unique:products',
+            'selling_price' => 'required|numeric|min:0',
+            'cost_price'    => 'nullable|numeric|min:0',
+            'stock'         => 'nullable|integer|min:0',
+            'min_stock'     => 'nullable|integer|min:0',
+            'is_active'     => 'nullable|boolean',
+        ]);
+
+        return response()->json(Product::create($data), 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
-        //
+        return response()->json(Product::findOrFail($id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(string $id): JsonResponse
     {
-        //
+        return response()->json(Product::findOrFail($id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id): JsonResponse
     {
-        //
+        $product = Product::findOrFail($id);
+        $product->update($request->validate([
+            'name'          => 'sometimes|string|max:255',
+            'sku'           => 'sometimes|string|unique:products,sku,' . $id,
+            'selling_price' => 'sometimes|numeric|min:0',
+            'cost_price'    => 'nullable|numeric|min:0',
+            'stock'         => 'nullable|integer|min:0',
+            'min_stock'     => 'nullable|integer|min:0',
+            'is_active'     => 'nullable|boolean',
+        ]));
+
+        return response()->json($product);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(string $id): JsonResponse
     {
-        //
+        Product::findOrFail($id)->delete();
+        return response()->json(['message' => 'Deleted']);
     }
 }
