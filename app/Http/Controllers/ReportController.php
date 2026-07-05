@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Models\Sale;
 use App\Models\Product;
+use App\Models\Sale;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -28,6 +28,21 @@ class ReportController extends Controller
                 'total_profit' => 0, // TODO: calculate from cost_price
             ],
             'filters' => ['from' => $start, 'to' => $end],
+        ]);
+    }
+
+    public function inventory(): Response
+    {
+        return Inertia::render('Reports/Inventory', [
+            'products' => Product::select(['id', 'name', 'sku', 'stock', 'min_stock', 'selling_price', 'cost_price'])
+                ->orderBy('stock')
+                ->paginate(30),
+            'summary' => [
+                'total_products' => Product::count(),
+                'low_stock'      => Product::whereColumn('stock', '<=', 'min_stock')->count(),
+                'out_of_stock'   => Product::where('stock', 0)->count(),
+                'total_value'    => Product::selectRaw('SUM(stock * cost_price) as value')->value('value') ?? 0,
+            ],
         ]);
     }
 }

@@ -28,7 +28,7 @@ final class Sale extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'invoice_no', 'status',
+        'user_id', 'customer_id', 'invoice_no', 'status',
         'payment_method', 'subtotal', 'discount', 'tax',
         'total', 'paid', 'change', 'note',
     ];
@@ -50,5 +50,10 @@ final class Sale extends Model
     public function items(): HasMany
     {
         return $this->hasMany(SaleItem::class);
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
     }
 }
