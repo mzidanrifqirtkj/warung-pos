@@ -23,6 +23,7 @@ return new class extends Migration
             $table->jsonb('variants')->nullable();
             $table->string('image')->nullable();
             $table->boolean('is_active')->default(true);
+            $table->unsignedBigInteger('category_id')->nullable()->index();
             $table->timestamps();
             $table->softDeletes();
 

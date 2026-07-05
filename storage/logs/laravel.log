@@ -517,3 +517,388 @@ LINE 1: select count(*) as aggregate from \"products\" where \"sku\" = $...
 [2026-07-06 01:57:34] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":19500.0} 
 [2026-07-06 01:57:34] testing.INFO: Sale cancelled {"sale_id":1} 
 [2026-07-06 01:57:38] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 02:15:26] testing.INFO: Customer created {"customer_id":1,"name":"Jane Doe"} 
+[2026-07-06 02:15:26] testing.INFO: Customer created {"customer_id":1,"name":"Minimal Customer"} 
+[2026-07-06 02:15:27] testing.INFO: Sales report generated {"from":"2026-07-05 00:00:00","to":"2026-07-07 23:59:59"} 
+[2026-07-06 02:15:28] testing.INFO: Sales report generated {"from":"2025-07-06 00:00:00","to":"2025-07-05 23:59:59"} 
+[2026-07-06 02:15:28] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 02:15:28] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":6,"type":"out"} 
+[2026-07-06 02:15:29] testing.INFO: Stock adjusted {"product_id":1,"stock_before":50,"stock_after":30,"type":"opname"} 
+[2026-07-06 02:15:29] testing.INFO: Stock adjusted {"product_id":1,"stock_before":20,"stock_after":25,"type":"adjustment"} 
+[2026-07-06 02:15:30] testing.INFO: Product created {"product_id":1,"sku":"WGT-001"} 
+[2026-07-06 02:15:30] testing.INFO: Product created {"product_id":1,"sku":"AUT-5FB41"} 
+[2026-07-06 02:15:30] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 02:15:31] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 02:15:31] testing.INFO: Product soft-deleted {"product_id":1} 
+[2026-07-06 02:15:32] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":20000.0} 
+[2026-07-06 02:15:33] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":19500.0} 
+[2026-07-06 02:15:33] testing.INFO: Sale cancelled {"sale_id":1} 
+[2026-07-06 02:15:36] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 02:19:35] testing.INFO: Customer created {"customer_id":1,"name":"Jane Doe"} 
+[2026-07-06 02:19:36] testing.INFO: Customer created {"customer_id":1,"name":"Minimal Customer"} 
+[2026-07-06 02:19:36] testing.INFO: Sales report generated {"from":"2026-07-05 00:00:00","to":"2026-07-07 23:59:59"} 
+[2026-07-06 02:19:36] testing.INFO: Sales report generated {"from":"2025-07-06 00:00:00","to":"2025-07-05 23:59:59"} 
+[2026-07-06 02:19:37] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 02:19:37] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":6,"type":"out"} 
+[2026-07-06 02:19:37] testing.INFO: Stock adjusted {"product_id":1,"stock_before":50,"stock_after":30,"type":"opname"} 
+[2026-07-06 02:19:38] testing.INFO: Stock adjusted {"product_id":1,"stock_before":20,"stock_after":25,"type":"adjustment"} 
+[2026-07-06 02:19:38] testing.INFO: Product created {"product_id":1,"sku":"WGT-001"} 
+[2026-07-06 02:19:39] testing.INFO: Product created {"product_id":1,"sku":"AUT-2D018"} 
+[2026-07-06 02:19:39] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 02:19:39] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 02:19:40] testing.INFO: Product soft-deleted {"product_id":1} 
+[2026-07-06 02:19:40] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":20000.0} 
+[2026-07-06 02:19:41] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":19500.0} 
+[2026-07-06 02:19:42] testing.INFO: Sale cancelled {"sale_id":1} 
+[2026-07-06 02:19:45] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 03:12:22] testing.INFO: Customer created {"customer_id":1,"name":"Jane Doe"} 
+[2026-07-06 03:12:22] testing.INFO: Customer created {"customer_id":1,"name":"Minimal Customer"} 
+[2026-07-06 03:12:23] testing.INFO: Sales report generated {"from":"2026-07-05 00:00:00","to":"2026-07-07 23:59:59"} 
+[2026-07-06 03:12:23] testing.INFO: Sales report generated {"from":"2025-07-06 00:00:00","to":"2025-07-05 23:59:59"} 
+[2026-07-06 03:12:24] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 03:12:24] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":6,"type":"out"} 
+[2026-07-06 03:12:24] testing.INFO: Stock adjusted {"product_id":1,"stock_before":50,"stock_after":30,"type":"opname"} 
+[2026-07-06 03:12:25] testing.INFO: Stock adjusted {"product_id":1,"stock_before":20,"stock_after":25,"type":"adjustment"} 
+[2026-07-06 03:12:25] testing.INFO: Product created {"product_id":1,"sku":"WGT-001"} 
+[2026-07-06 03:12:26] testing.INFO: Product created {"product_id":1,"sku":"AUT-291F4"} 
+[2026-07-06 03:12:26] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 03:12:26] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 03:12:27] testing.INFO: Product soft-deleted {"product_id":1} 
+[2026-07-06 03:12:27] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":20000.0} 
+[2026-07-06 03:12:28] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":19500.0} 
+[2026-07-06 03:12:29] testing.INFO: Sale cancelled {"sale_id":1} 
+[2026-07-06 03:12:32] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 03:30:06] local.ERROR: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "users" does not exist (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: toko_pos, SQL: alter table "users" add column "tenant_id" varchar(255) null) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42P01): SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"users\" does not exist (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: toko_pos, SQL: alter table \"users\" add column \"tenant_id\" varchar(255) null) at /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838)
+[stacktrace]
+#0 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate\\Database\\Connection->runQueryCallback()
+#1 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(573): Illuminate\\Database\\Connection->run()
+#2 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php(121): Illuminate\\Database\\Connection->statement()
+#3 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(686): Illuminate\\Database\\Schema\\Blueprint->build()
+#4 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(494): Illuminate\\Database\\Schema\\Builder->build()
+#5 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(363): Illuminate\\Database\\Schema\\Builder->table()
+#6 /home/ubuntu/workspace/toko-pos/database/migrations/2024_01_01_000004_add_tenant_id_to_users.php(13): Illuminate\\Support\\Facades\\Facade::__callStatic()
+#7 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(517): Illuminate\\Database\\Migrations\\Migration@anonymous->up()
+#8 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(442): Illuminate\\Database\\Migrations\\Migrator->runMethod()
+#9 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php(35): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#10 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(450): Illuminate\\Database\\Connection->transaction()
+#11 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->runMigration()
+#12 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#13 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(814): Illuminate\\Console\\View\\Components\\Task->render()
+#14 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->write()
+#15 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(211): Illuminate\\Database\\Migrations\\Migrator->runUp()
+#16 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(138): Illuminate\\Database\\Migrations\\Migrator->runPending()
+#17 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(116): Illuminate\\Database\\Migrations\\Migrator->run()
+#18 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(671): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->Illuminate\\Database\\Console\\Migrations\\{closure}()
+#19 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(109): Illuminate\\Database\\Migrations\\Migrator->usingConnection()
+#20 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(88): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->runMigrations()
+#21 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->handle()
+#22 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#23 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#24 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#25 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#26 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#27 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#28 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#29 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate\\Console\\Command->run()
+#30 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(29): Illuminate\\Console\\Command->runCommand()
+#31 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(88): Illuminate\\Console\\Command->call()
+#32 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\FreshCommand->handle()
+#33 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#34 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#35 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#36 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#37 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#38 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#39 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#40 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(1117): Illuminate\\Console\\Command->run()
+#41 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#42 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#43 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#44 /home/ubuntu/workspace/toko-pos/artisan(36): Illuminate\\Foundation\\Console\\Kernel->handle()
+#45 {main}
+
+[previous exception] [object] (PDOException(code: 42P01): SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"users\" does not exist at /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584)
+[stacktrace]
+#0 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(584): PDOStatement->execute()
+#1 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(827): Illuminate\\Database\\Connection->Illuminate\\Database\\{closure}()
+#2 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate\\Database\\Connection->runQueryCallback()
+#3 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(573): Illuminate\\Database\\Connection->run()
+#4 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php(121): Illuminate\\Database\\Connection->statement()
+#5 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(686): Illuminate\\Database\\Schema\\Blueprint->build()
+#6 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(494): Illuminate\\Database\\Schema\\Builder->build()
+#7 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(363): Illuminate\\Database\\Schema\\Builder->table()
+#8 /home/ubuntu/workspace/toko-pos/database/migrations/2024_01_01_000004_add_tenant_id_to_users.php(13): Illuminate\\Support\\Facades\\Facade::__callStatic()
+#9 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(517): Illuminate\\Database\\Migrations\\Migration@anonymous->up()
+#10 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(442): Illuminate\\Database\\Migrations\\Migrator->runMethod()
+#11 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php(35): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#12 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(450): Illuminate\\Database\\Connection->transaction()
+#13 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->runMigration()
+#14 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#15 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(814): Illuminate\\Console\\View\\Components\\Task->render()
+#16 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->write()
+#17 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(211): Illuminate\\Database\\Migrations\\Migrator->runUp()
+#18 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(138): Illuminate\\Database\\Migrations\\Migrator->runPending()
+#19 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(116): Illuminate\\Database\\Migrations\\Migrator->run()
+#20 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(671): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->Illuminate\\Database\\Console\\Migrations\\{closure}()
+#21 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(109): Illuminate\\Database\\Migrations\\Migrator->usingConnection()
+#22 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(88): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->runMigrations()
+#23 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->handle()
+#24 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#25 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#26 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#27 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#28 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#29 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#30 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#31 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate\\Console\\Command->run()
+#32 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(29): Illuminate\\Console\\Command->runCommand()
+#33 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(88): Illuminate\\Console\\Command->call()
+#34 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\FreshCommand->handle()
+#35 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#36 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#37 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#38 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#39 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#40 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#41 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#42 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(1117): Illuminate\\Console\\Command->run()
+#43 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#44 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#45 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#46 /home/ubuntu/workspace/toko-pos/artisan(36): Illuminate\\Foundation\\Console\\Kernel->handle()
+#47 {main}
+"} 
+[2026-07-06 03:58:33] local.ERROR: SQLSTATE[42P07]: Duplicate table: 7 ERROR:  relation "products_is_active_index" already exists (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: toko_pos_testing, SQL: create index "products_is_active_index" on "products" ("is_active")) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42P07): SQLSTATE[42P07]: Duplicate table: 7 ERROR:  relation \"products_is_active_index\" already exists (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: toko_pos_testing, SQL: create index \"products_is_active_index\" on \"products\" (\"is_active\")) at /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838)
+[stacktrace]
+#0 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate\\Database\\Connection->runQueryCallback()
+#1 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(573): Illuminate\\Database\\Connection->run()
+#2 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php(121): Illuminate\\Database\\Connection->statement()
+#3 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(686): Illuminate\\Database\\Schema\\Blueprint->build()
+#4 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(494): Illuminate\\Database\\Schema\\Builder->build()
+#5 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(363): Illuminate\\Database\\Schema\\Builder->table()
+#6 /home/ubuntu/workspace/toko-pos/database/migrations/tenant/2024_01_01_000014_add_indexes.php(13): Illuminate\\Support\\Facades\\Facade::__callStatic()
+#7 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(517): Illuminate\\Database\\Migrations\\Migration@anonymous->up()
+#8 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(442): Illuminate\\Database\\Migrations\\Migrator->runMethod()
+#9 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php(35): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#10 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(450): Illuminate\\Database\\Connection->transaction()
+#11 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->runMigration()
+#12 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#13 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(814): Illuminate\\Console\\View\\Components\\Task->render()
+#14 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->write()
+#15 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(211): Illuminate\\Database\\Migrations\\Migrator->runUp()
+#16 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(138): Illuminate\\Database\\Migrations\\Migrator->runPending()
+#17 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(116): Illuminate\\Database\\Migrations\\Migrator->run()
+#18 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(671): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->Illuminate\\Database\\Console\\Migrations\\{closure}()
+#19 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(109): Illuminate\\Database\\Migrations\\Migrator->usingConnection()
+#20 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(88): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->runMigrations()
+#21 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->handle()
+#22 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#23 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#24 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#25 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#26 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#27 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#28 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#29 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate\\Console\\Command->run()
+#30 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(29): Illuminate\\Console\\Command->runCommand()
+#31 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(88): Illuminate\\Console\\Command->call()
+#32 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\FreshCommand->handle()
+#33 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#34 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#35 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#36 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#37 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#38 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#39 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#40 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(1117): Illuminate\\Console\\Command->run()
+#41 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#42 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#43 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#44 /home/ubuntu/workspace/toko-pos/artisan(36): Illuminate\\Foundation\\Console\\Kernel->handle()
+#45 {main}
+
+[previous exception] [object] (PDOException(code: 42P07): SQLSTATE[42P07]: Duplicate table: 7 ERROR:  relation \"products_is_active_index\" already exists at /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584)
+[stacktrace]
+#0 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(584): PDOStatement->execute()
+#1 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(827): Illuminate\\Database\\Connection->Illuminate\\Database\\{closure}()
+#2 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate\\Database\\Connection->runQueryCallback()
+#3 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(573): Illuminate\\Database\\Connection->run()
+#4 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php(121): Illuminate\\Database\\Connection->statement()
+#5 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(686): Illuminate\\Database\\Schema\\Blueprint->build()
+#6 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(494): Illuminate\\Database\\Schema\\Builder->build()
+#7 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(363): Illuminate\\Database\\Schema\\Builder->table()
+#8 /home/ubuntu/workspace/toko-pos/database/migrations/tenant/2024_01_01_000014_add_indexes.php(13): Illuminate\\Support\\Facades\\Facade::__callStatic()
+#9 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(517): Illuminate\\Database\\Migrations\\Migration@anonymous->up()
+#10 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(442): Illuminate\\Database\\Migrations\\Migrator->runMethod()
+#11 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php(35): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#12 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(450): Illuminate\\Database\\Connection->transaction()
+#13 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->runMigration()
+#14 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#15 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(814): Illuminate\\Console\\View\\Components\\Task->render()
+#16 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->write()
+#17 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(211): Illuminate\\Database\\Migrations\\Migrator->runUp()
+#18 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(138): Illuminate\\Database\\Migrations\\Migrator->runPending()
+#19 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(116): Illuminate\\Database\\Migrations\\Migrator->run()
+#20 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(671): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->Illuminate\\Database\\Console\\Migrations\\{closure}()
+#21 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(109): Illuminate\\Database\\Migrations\\Migrator->usingConnection()
+#22 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(88): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->runMigrations()
+#23 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->handle()
+#24 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#25 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#26 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#27 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#28 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#29 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#30 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#31 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate\\Console\\Command->run()
+#32 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(29): Illuminate\\Console\\Command->runCommand()
+#33 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(88): Illuminate\\Console\\Command->call()
+#34 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\FreshCommand->handle()
+#35 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#36 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#37 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#38 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#39 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#40 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#41 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#42 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(1117): Illuminate\\Console\\Command->run()
+#43 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#44 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#45 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#46 /home/ubuntu/workspace/toko-pos/artisan(36): Illuminate\\Foundation\\Console\\Kernel->handle()
+#47 {main}
+"} 
+[2026-07-06 04:07:08] local.ERROR: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "categories" does not exist (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: toko_pos_testing, SQL: alter table "products" add constraint "products_category_id_foreign" foreign key ("category_id") references "categories" ("id") on delete set null) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42P01): SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"categories\" does not exist (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: toko_pos_testing, SQL: alter table \"products\" add constraint \"products_category_id_foreign\" foreign key (\"category_id\") references \"categories\" (\"id\") on delete set null) at /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838)
+[stacktrace]
+#0 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate\\Database\\Connection->runQueryCallback()
+#1 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(573): Illuminate\\Database\\Connection->run()
+#2 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php(121): Illuminate\\Database\\Connection->statement()
+#3 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(686): Illuminate\\Database\\Schema\\Blueprint->build()
+#4 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(506): Illuminate\\Database\\Schema\\Builder->build()
+#5 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(363): Illuminate\\Database\\Schema\\Builder->create()
+#6 /home/ubuntu/workspace/toko-pos/database/migrations/tenant/2024_01_01_000001_create_products_table.php(13): Illuminate\\Support\\Facades\\Facade::__callStatic()
+#7 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(517): Illuminate\\Database\\Migrations\\Migration@anonymous->up()
+#8 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(442): Illuminate\\Database\\Migrations\\Migrator->runMethod()
+#9 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php(35): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#10 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(450): Illuminate\\Database\\Connection->transaction()
+#11 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->runMigration()
+#12 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#13 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(814): Illuminate\\Console\\View\\Components\\Task->render()
+#14 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->write()
+#15 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(211): Illuminate\\Database\\Migrations\\Migrator->runUp()
+#16 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(138): Illuminate\\Database\\Migrations\\Migrator->runPending()
+#17 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(116): Illuminate\\Database\\Migrations\\Migrator->run()
+#18 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(671): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->Illuminate\\Database\\Console\\Migrations\\{closure}()
+#19 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(109): Illuminate\\Database\\Migrations\\Migrator->usingConnection()
+#20 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(88): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->runMigrations()
+#21 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->handle()
+#22 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#23 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#24 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#25 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#26 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#27 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#28 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#29 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate\\Console\\Command->run()
+#30 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(29): Illuminate\\Console\\Command->runCommand()
+#31 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(88): Illuminate\\Console\\Command->call()
+#32 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\FreshCommand->handle()
+#33 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#34 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#35 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#36 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#37 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#38 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#39 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#40 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(1117): Illuminate\\Console\\Command->run()
+#41 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#42 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#43 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#44 /home/ubuntu/workspace/toko-pos/artisan(36): Illuminate\\Foundation\\Console\\Kernel->handle()
+#45 {main}
+
+[previous exception] [object] (PDOException(code: 42P01): SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation \"categories\" does not exist at /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584)
+[stacktrace]
+#0 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(584): PDOStatement->execute()
+#1 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(827): Illuminate\\Database\\Connection->Illuminate\\Database\\{closure}()
+#2 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate\\Database\\Connection->runQueryCallback()
+#3 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Connection.php(573): Illuminate\\Database\\Connection->run()
+#4 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php(121): Illuminate\\Database\\Connection->statement()
+#5 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(686): Illuminate\\Database\\Schema\\Blueprint->build()
+#6 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(506): Illuminate\\Database\\Schema\\Builder->build()
+#7 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(363): Illuminate\\Database\\Schema\\Builder->create()
+#8 /home/ubuntu/workspace/toko-pos/database/migrations/tenant/2024_01_01_000001_create_products_table.php(13): Illuminate\\Support\\Facades\\Facade::__callStatic()
+#9 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(517): Illuminate\\Database\\Migrations\\Migration@anonymous->up()
+#10 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(442): Illuminate\\Database\\Migrations\\Migrator->runMethod()
+#11 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php(35): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#12 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(450): Illuminate\\Database\\Connection->transaction()
+#13 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->runMigration()
+#14 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate\\Database\\Migrations\\Migrator->Illuminate\\Database\\Migrations\\{closure}()
+#15 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(814): Illuminate\\Console\\View\\Components\\Task->render()
+#16 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(253): Illuminate\\Database\\Migrations\\Migrator->write()
+#17 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(211): Illuminate\\Database\\Migrations\\Migrator->runUp()
+#18 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(138): Illuminate\\Database\\Migrations\\Migrator->runPending()
+#19 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(116): Illuminate\\Database\\Migrations\\Migrator->run()
+#20 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(671): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->Illuminate\\Database\\Console\\Migrations\\{closure}()
+#21 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(109): Illuminate\\Database\\Migrations\\Migrator->usingConnection()
+#22 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(88): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->runMigrations()
+#23 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\MigrateCommand->handle()
+#24 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#25 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#26 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#27 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#28 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#29 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#30 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#31 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate\\Console\\Command->run()
+#32 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(29): Illuminate\\Console\\Command->runCommand()
+#33 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(88): Illuminate\\Console\\Command->call()
+#34 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\FreshCommand->handle()
+#35 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#36 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate\\Container\\Util::unwrapIfClosure()
+#37 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#38 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate\\Container\\BoundMethod::call()
+#39 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate\\Container\\Container->call()
+#40 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#41 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#42 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(1117): Illuminate\\Console\\Command->run()
+#43 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#44 /home/ubuntu/workspace/toko-pos/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#45 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#46 /home/ubuntu/workspace/toko-pos/artisan(36): Illuminate\\Foundation\\Console\\Kernel->handle()
+#47 {main}
+"} 
+[2026-07-06 04:07:30] testing.INFO: Customer created {"customer_id":1,"name":"Jane Doe"} 
+[2026-07-06 04:07:30] testing.INFO: Customer created {"customer_id":1,"name":"Minimal Customer"} 
+[2026-07-06 04:07:31] testing.INFO: Sales report generated {"from":"2026-07-05 00:00:00","to":"2026-07-07 23:59:59"} 
+[2026-07-06 04:07:32] testing.INFO: Sales report generated {"from":"2025-07-06 00:00:00","to":"2025-07-05 23:59:59"} 
+[2026-07-06 04:07:32] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 04:07:32] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":6,"type":"out"} 
+[2026-07-06 04:07:33] testing.INFO: Stock adjusted {"product_id":1,"stock_before":50,"stock_after":30,"type":"opname"} 
+[2026-07-06 04:07:34] testing.INFO: Stock adjusted {"product_id":1,"stock_before":20,"stock_after":25,"type":"adjustment"} 
+[2026-07-06 04:07:34] testing.INFO: Product created {"product_id":1,"sku":"WGT-001"} 
+[2026-07-06 04:07:34] testing.INFO: Product created {"product_id":1,"sku":"AUT-E6FDE"} 
+[2026-07-06 04:07:35] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 04:07:35] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 04:07:36] testing.INFO: Product soft-deleted {"product_id":1} 
+[2026-07-06 04:07:37] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":20000.0} 
+[2026-07-06 04:07:38] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":19500.0} 
+[2026-07-06 04:07:38] testing.INFO: Sale cancelled {"sale_id":1} 
+[2026-07-06 04:07:42] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 04:12:11] testing.INFO: Customer created {"customer_id":1,"name":"Jane Doe"} 
+[2026-07-06 04:12:11] testing.INFO: Customer created {"customer_id":1,"name":"Minimal Customer"} 
+[2026-07-06 04:12:12] testing.INFO: Sales report generated {"from":"2026-07-05 00:00:00","to":"2026-07-07 23:59:59"} 
+[2026-07-06 04:12:12] testing.INFO: Sales report generated {"from":"2025-07-06 00:00:00","to":"2025-07-05 23:59:59"} 
+[2026-07-06 04:12:13] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-06 04:12:13] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":6,"type":"out"} 
+[2026-07-06 04:12:13] testing.INFO: Stock adjusted {"product_id":1,"stock_before":50,"stock_after":30,"type":"opname"} 
+[2026-07-06 04:12:14] testing.INFO: Stock adjusted {"product_id":1,"stock_before":20,"stock_after":25,"type":"adjustment"} 
+[2026-07-06 04:12:14] testing.INFO: Product created {"product_id":1,"sku":"WGT-001"} 
+[2026-07-06 04:12:15] testing.INFO: Product created {"product_id":1,"sku":"AUT-4A3EB"} 
+[2026-07-06 04:12:15] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 04:12:16] testing.INFO: Product updated {"product_id":1} 
+[2026-07-06 04:12:16] testing.INFO: Product soft-deleted {"product_id":1} 
+[2026-07-06 04:12:17] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":20000.0} 
+[2026-07-06 04:12:18] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260706-0001","total":19500.0} 
+[2026-07-06 04:12:18] testing.INFO: Sale cancelled {"sale_id":1} 
+[2026-07-06 04:12:22] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 

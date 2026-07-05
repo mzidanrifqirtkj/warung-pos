@@ -17,6 +17,7 @@ final class Product extends Model
         'name', 'sku', 'barcode', 'description',
         'cost_price', 'selling_price',
         'stock', 'min_stock', 'variants', 'is_active', 'image',
+        'category_id',
     ];
 
     protected $casts = [
@@ -41,5 +42,10 @@ final class Product extends Model
     public function stockMovements(): HasMany
     {
         return $this->hasMany(StockMovement::class);
+    }
+
+    public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 }

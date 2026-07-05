@@ -7,6 +7,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 final class TenantScopeMiddleware
@@ -17,7 +18,7 @@ final class TenantScopeMiddleware
 
         if ($tenant !== null) {
             $schema = 'tenant_' . $tenant->getTenantKey();
-            DB::connection('tenant')->statement("SET search_path TO {$schema}, public");
+            DB::connection('tenant')->statement('SET search_path TO ?', [$schema, 'public']);
         }
 
         return $next($request);

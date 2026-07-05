@@ -10,6 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         DB::statement('ALTER TABLE product_variants ADD CONSTRAINT fk_variants_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE');
+        DB::statement('ALTER TABLE products ADD CONSTRAINT fk_products_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL');
         DB::statement('ALTER TABLE stock_movements ADD CONSTRAINT fk_stock_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE');
         DB::statement('ALTER TABLE stock_movements ADD CONSTRAINT fk_stock_warehouse FOREIGN KEY (warehouse_id) REFERENCES warehouses(id) ON DELETE SET NULL');
         DB::statement('ALTER TABLE sale_items ADD CONSTRAINT fk_sale_items_sale FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE');
@@ -21,6 +22,7 @@ return new class extends Migration
 
     public function down(): void
     {
+        DB::statement('ALTER TABLE products DROP CONSTRAINT IF EXISTS fk_products_category');
         DB::statement('ALTER TABLE product_variants DROP CONSTRAINT IF EXISTS fk_variants_product');
         DB::statement('ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS fk_stock_product');
         DB::statement('ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS fk_stock_warehouse');
