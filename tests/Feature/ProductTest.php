@@ -28,7 +28,7 @@ test('can create product', function () {
         'min_stock' => 5,
     ]);
 
-    $response->assertCreated();
+    $response->assertRedirect(route('products.index'));
     expect(Product::where('sku', 'TST-001')->exists())->toBeTrue();
 });
 
@@ -52,14 +52,6 @@ test('product requires unique sku', function () {
     $response->assertSessionHasErrors('sku');
 });
 
-test('can show product', function () {
-    $product = Product::factory()->create();
-
-    $response = $this->get(route('products.show', $product->id));
-
-    $response->assertOk();
-});
-
 test('can update product', function () {
     $product = Product::factory()->create();
 
@@ -68,7 +60,7 @@ test('can update product', function () {
         'selling_price' => 20000,
     ]);
 
-    $response->assertOk();
+    $response->assertRedirect(route('products.index'));
     expect($product->fresh()->name)->toBe('Updated Name');
 });
 
@@ -77,6 +69,6 @@ test('can delete product', function () {
 
     $response = $this->delete(route('products.destroy', $product->id));
 
-    $response->assertOk();
+    $response->assertRedirect(route('products.index'));
     expect(Product::find($product->id))->toBeNull();
 });

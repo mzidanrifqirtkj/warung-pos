@@ -11,7 +11,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int         $id
- * @property int|null    $customer_id
  * @property int         $user_id      Cashier
  * @property string      $invoice_no
  * @property string      $status       pending|paid|cancelled|refunded
@@ -29,7 +28,7 @@ final class Sale extends Model
     use HasFactory;
 
     protected $fillable = [
-        'customer_id', 'user_id', 'invoice_no', 'status',
+        'user_id', 'invoice_no', 'status',
         'payment_method', 'subtotal', 'discount', 'tax',
         'total', 'paid', 'change', 'note',
     ];
@@ -42,11 +41,6 @@ final class Sale extends Model
         'paid'     => 'float',
         'change'   => 'float',
     ];
-
-    public function customer(): BelongsTo
-    {
-        return $this->belongsTo(Customer::class);
-    }
 
     public function cashier(): BelongsTo
     {

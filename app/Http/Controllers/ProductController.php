@@ -5,22 +5,19 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ProductController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(): Response
     {
-        return response()->json(Product::paginate(20));
+        $products = Product::paginate(20);
+        return Inertia::render('Products/Index', ['products' => $products]);
     }
 
-    public function create(): JsonResponse
-    {
-        return response()->json(['message' => 'Use POST /products to create']);
-    }
-
-    public function store(Request $request): JsonResponse
+    public function store(Request $request): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validate([
             'name'          => 'required|string|max:255',
@@ -32,20 +29,13 @@ class ProductController extends Controller
             'is_active'     => 'nullable|boolean',
         ]);
 
-        return response()->json(Product::create($data), 201);
+        Product::create($data);
+
+        return redirect()->route('products.index')
+            ->with('success', 'Produk berhasil ditambahkan.');
     }
 
-    public function show(string $id): JsonResponse
-    {
-        return response()->json(Product::findOrFail($id));
-    }
-
-    public function edit(string $id): JsonResponse
-    {
-        return response()->json(Product::findOrFail($id));
-    }
-
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, string $id): \Illuminate\Http\RedirectResponse
     {
         $product = Product::findOrFail($id);
         $product->update($request->validate([
@@ -58,12 +48,15 @@ class ProductController extends Controller
             'is_active'     => 'nullable|boolean',
         ]));
 
-        return response()->json($product);
+        return redirect()->route('products.index')
+            ->with('success', 'Produk berhasil diperbarui.');
     }
 
-    public function destroy(string $id): JsonResponse
+    public function destroy(string $id): \Illuminate\Http\RedirectResponse
     {
         Product::findOrFail($id)->delete();
-        return response()->json(['message' => 'Deleted']);
+
+        return redirect()->route('products.index')
+            ->with('success', 'Produk berhasil dihapus.');
     }
 }

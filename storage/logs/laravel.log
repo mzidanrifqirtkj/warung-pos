@@ -257,3 +257,92 @@ LINE 1: select count(*) as aggregate from \"products\" where \"sku\" = $...
 #92 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/bin/pest(192): {closure}()
 #93 {main}
 "} 
+[2026-07-05 23:43:45] testing.ERROR: Call to undefined method App\Http\Controllers\ProductController::show() {"userId":1,"exception":"[object] (Error(code: 0): Call to undefined method App\\Http\\Controllers\\ProductController::show() at /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php:46)
+[stacktrace]
+#0 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/Route.php(265): Illuminate\\Routing\\ControllerDispatcher->dispatch()
+#1 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/Route.php(211): Illuminate\\Routing\\Route->runController()
+#2 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/Router.php(822): Illuminate\\Routing\\Route->run()
+#3 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\\Routing\\Router->Illuminate\\Routing\\{closure}()
+#4 /home/ubuntu/workspace/toko-pos/app/Http/Middleware/TenantScopeMiddleware.php(23): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#5 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\\Http\\Middleware\\TenantScopeMiddleware->handle()
+#6 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(50): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#7 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Routing\\Middleware\\SubstituteBindings->handle()
+#8 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/VerifyCsrfToken.php(87): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#9 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken->handle()
+#10 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php(48): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#11 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\View\\Middleware\\ShareErrorsFromSession->handle()
+#12 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(120): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#13 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(63): Illuminate\\Session\\Middleware\\StartSession->handleStatefulRequest()
+#14 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Session\\Middleware\\StartSession->handle()
+#15 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php(36): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#16 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse->handle()
+#17 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php(74): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#18 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Cookie\\Middleware\\EncryptCookies->handle()
+#19 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#20 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/Router.php(821): Illuminate\\Pipeline\\Pipeline->then()
+#21 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/Router.php(800): Illuminate\\Routing\\Router->runRouteWithinStack()
+#22 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/Router.php(764): Illuminate\\Routing\\Router->runRoute()
+#23 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Routing/Router.php(753): Illuminate\\Routing\\Router->dispatchToRoute()
+#24 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\\Routing\\Router->dispatch()
+#25 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#26 /home/ubuntu/workspace/toko-pos/vendor/livewire/livewire/src/Features/SupportDisablingBackButtonCache/DisableBackButtonCacheMiddleware.php(19): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#27 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Livewire\\Features\\SupportDisablingBackButtonCache\\DisableBackButtonCacheMiddleware->handle()
+#28 /home/ubuntu/workspace/toko-pos/vendor/inertiajs/inertia-laravel/src/Middleware/EnsureGetOnRedirect.php(19): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#29 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Inertia\\Middleware\\EnsureGetOnRedirect->handle()
+#30 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#31 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#32 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#33 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#34 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#35 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#36 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#37 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#38 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(109): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#39 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#40 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(61): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#41 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#42 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#43 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#44 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#45 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#46 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(26): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#47 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\ValidatePathEncoding->handle()
+#48 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#49 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\\Pipeline\\Pipeline->then()
+#50 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#51 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(607): Illuminate\\Foundation\\Http\\Kernel->handle()
+#52 /home/ubuntu/workspace/toko-pos/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(368): Illuminate\\Foundation\\Testing\\TestCase->call()
+#53 /home/ubuntu/workspace/toko-pos/tests/Feature/ProductTest.php(58): Illuminate\\Foundation\\Testing\\TestCase->get()
+#54 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/src/Factories/TestCaseMethodFactory.php(171): P\\Tests\\Feature\\ProductTest->{closure}()
+#55 [internal function]: P\\Tests\\Feature\\ProductTest->Pest\\Factories\\{closure}()
+#56 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/src/Concerns/Testable.php(419): call_user_func_array()
+#57 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/src/Support/ExceptionTrace.php(26): P\\Tests\\Feature\\ProductTest->Pest\\Concerns\\{closure}()
+#58 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/src/Concerns/Testable.php(419): Pest\\Support\\ExceptionTrace::ensure()
+#59 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/src/Concerns/Testable.php(321): P\\Tests\\Feature\\ProductTest->__callClosure()
+#60 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code(53): P\\Tests\\Feature\\ProductTest->__runTest()
+#61 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/Framework/TestCase.php(1667): P\\Tests\\Feature\\ProductTest->__pest_evaluable_can_show_product()
+#62 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/Framework/TestCase.php(519): PHPUnit\\Framework\\TestCase->runTest()
+#63 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(87): PHPUnit\\Framework\\TestCase->runBare()
+#64 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/Framework/TestCase.php(365): PHPUnit\\Framework\\TestRunner->run()
+#65 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestCase->run()
+#66 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestSuite->run()
+#67 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestSuite->run()
+#68 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\\Framework\\TestSuite->run()
+#69 /home/ubuntu/workspace/toko-pos/vendor/phpunit/phpunit/src/TextUI/Application.php(211): PHPUnit\\TextUI\\TestRunner->run()
+#70 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/src/Kernel.php(103): PHPUnit\\TextUI\\Application->run()
+#71 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/bin/pest(184): Pest\\Kernel->handle()
+#72 /home/ubuntu/workspace/toko-pos/vendor/pestphp/pest/bin/pest(192): {closure}()
+#73 {main}
+"} 
+[2026-07-05 23:51:21] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":15,"type":"in"} 
+[2026-07-05 23:51:22] testing.INFO: Stock adjusted {"product_id":1,"stock_before":10,"stock_after":6,"type":"out"} 
+[2026-07-05 23:51:22] testing.INFO: Stock adjusted {"product_id":1,"stock_before":50,"stock_after":30,"type":"opname"} 
+[2026-07-05 23:51:23] testing.INFO: Stock adjusted {"product_id":1,"stock_before":20,"stock_after":25,"type":"adjustment"} 
+[2026-07-05 23:51:23] testing.INFO: Product created {"product_id":1,"sku":"WGT-001"} 
+[2026-07-05 23:51:23] testing.INFO: Product created {"product_id":1,"sku":"AUT-DB797"} 
+[2026-07-05 23:51:24] testing.INFO: Product updated {"product_id":1} 
+[2026-07-05 23:51:24] testing.INFO: Product updated {"product_id":1} 
+[2026-07-05 23:51:24] testing.INFO: Product soft-deleted {"product_id":1} 
+[2026-07-05 23:51:25] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260705-0001","total":20000.0} 
+[2026-07-05 23:51:26] testing.INFO: Sale created {"sale_id":1,"invoice":"INV-20260705-0001","total":19500.0} 
+[2026-07-05 23:51:26] testing.INFO: Sale cancelled {"sale_id":1} 

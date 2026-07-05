@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect('/admin');
-})->name('dashboard');
+Route::get('/', App\Http\Controllers\DashboardController::class)->name('dashboard');
 
 // Products API
 Route::resource('products', \App\Http\Controllers\ProductController::class);

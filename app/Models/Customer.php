@@ -15,15 +15,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $phone
  * @property string|null $email
  * @property string|null $address
- * @property float       $debt_balance
+ * @property float       $credit_limit
+ * @property int         $points
  */
 final class Customer extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['name', 'phone', 'email', 'address', 'debt_balance'];
+    protected $fillable = ['name', 'phone', 'email', 'address', 'credit_limit', 'points'];
 
-    protected $casts = ['debt_balance' => 'float'];
+    protected $casts = [
+        'credit_limit' => 'float',
+        'points'       => 'integer',
+    ];
 
     public function sales(): HasMany
     {
