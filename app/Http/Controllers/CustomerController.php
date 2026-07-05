@@ -5,22 +5,20 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CustomerController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(): Response
     {
-        return response()->json(Customer::paginate(20));
+        return Inertia::render('Customers/Index', [
+            'customers' => Customer::paginate(20),
+        ]);
     }
 
-    public function create(): JsonResponse
-    {
-        return response()->json(['message' => 'Use POST /customers to create']);
-    }
-
-    public function store(Request $request): JsonResponse
+    public function store(Request $request): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validate([
             'name'    => 'required|string|max:255',
@@ -29,20 +27,13 @@ class CustomerController extends Controller
             'address' => 'nullable|string',
         ]);
 
-        return response()->json(Customer::create($data), 201);
+        Customer::create($data);
+
+        return redirect()->route('customers.index')
+            ->with('success', 'Pelanggan berhasil ditambahkan.');
     }
 
-    public function show(string $id): JsonResponse
-    {
-        return response()->json(Customer::findOrFail($id));
-    }
-
-    public function edit(string $id): JsonResponse
-    {
-        return response()->json(Customer::findOrFail($id));
-    }
-
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, string $id): \Illuminate\Http\RedirectResponse
     {
         $customer = Customer::findOrFail($id);
         $customer->update($request->validate([
@@ -52,12 +43,15 @@ class CustomerController extends Controller
             'address' => 'nullable|string',
         ]));
 
-        return response()->json($customer);
+        return redirect()->route('customers.index')
+            ->with('success', 'Pelanggan berhasil diperbarui.');
     }
 
-    public function destroy(string $id): JsonResponse
+    public function destroy(string $id): \Illuminate\Http\RedirectResponse
     {
         Customer::findOrFail($id)->delete();
-        return response()->json(['message' => 'Deleted']);
+
+        return redirect()->route('customers.index')
+            ->with('success', 'Pelanggan berhasil dihapus.');
     }
 }
