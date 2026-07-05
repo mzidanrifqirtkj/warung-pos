@@ -1,0 +1,15 @@
+/* -------------------------------------------------
+   Tailwind v4 imports – keep them at the top.
+--------------------------------------------------- */
+@import "tailwindcss";
+
+/* -------------------------------------------------
+   Custom utilities
+--------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}

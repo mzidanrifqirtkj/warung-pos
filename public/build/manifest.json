@@ -1,0 +1,155 @@
+{
+  "_AppLayout-B6pkISGP.js": {
+    "file": "assets/AppLayout-B6pkISGP.js",
+    "name": "AppLayout",
+    "imports": [
+      "resources/js/app.js",
+      "__plugin-vue_export-helper-BDNMzG2s.js"
+    ],
+    "css": [
+      "assets/AppLayout-BkwV8OB0.css"
+    ]
+  },
+  "_AppLayout-BkwV8OB0.css": {
+    "file": "assets/AppLayout-BkwV8OB0.css",
+    "src": "_AppLayout-BkwV8OB0.css"
+  },
+  "_AuthLayout-CMj3vXnc.js": {
+    "file": "assets/AuthLayout-CMj3vXnc.js",
+    "name": "AuthLayout",
+    "imports": [
+      "resources/js/app.js",
+      "__plugin-vue_export-helper-BDNMzG2s.js"
+    ]
+  },
+  "_Modal-BuhWr7ND.js": {
+    "file": "assets/Modal-BuhWr7ND.js",
+    "name": "Modal",
+    "imports": [
+      "resources/js/app.js",
+      "__plugin-vue_export-helper-BDNMzG2s.js"
+    ],
+    "css": [
+      "assets/Modal-DNFA4REU.css"
+    ]
+  },
+  "_Modal-DNFA4REU.css": {
+    "file": "assets/Modal-DNFA4REU.css",
+    "src": "_Modal-DNFA4REU.css"
+  },
+  "__plugin-vue_export-helper-BDNMzG2s.js": {
+    "file": "assets/_plugin-vue_export-helper-BDNMzG2s.js",
+    "name": "_plugin-vue_export-helper"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-Y8EcrCur.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/Pages/Auth/Login.vue": {
+    "file": "assets/Login-BMCZ1U-s.js",
+    "name": "Login",
+    "src": "resources/js/Pages/Auth/Login.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_AuthLayout-CMj3vXnc.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Register.vue": {
+    "file": "assets/Register-DtHjSvqL.js",
+    "name": "Register",
+    "src": "resources/js/Pages/Auth/Register.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_AuthLayout-CMj3vXnc.js"
+    ]
+  },
+  "resources/js/Pages/Customers/Index.vue": {
+    "file": "assets/Index-SbqBCCEm.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Customers/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_AppLayout-B6pkISGP.js",
+      "_Modal-BuhWr7ND.js"
+    ]
+  },
+  "resources/js/Pages/Dashboard.vue": {
+    "file": "assets/Dashboard-CGPeG9bS.js",
+    "name": "Dashboard",
+    "src": "resources/js/Pages/Dashboard.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_AppLayout-B6pkISGP.js"
+    ]
+  },
+  "resources/js/Pages/Inventory/Index.vue": {
+    "file": "assets/Index-D4BbgCvX.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Inventory/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_AppLayout-B6pkISGP.js",
+      "_Modal-BuhWr7ND.js"
+    ]
+  },
+  "resources/js/Pages/Pos/Index.vue": {
+    "file": "assets/Index-DHBr2itf.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Pos/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_AppLayout-B6pkISGP.js"
+    ]
+  },
+  "resources/js/Pages/Products/Index.vue": {
+    "file": "assets/Index-CcmL2BlP.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Products/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_AppLayout-B6pkISGP.js",
+      "_Modal-BuhWr7ND.js"
+    ]
+  },
+  "resources/js/Pages/Reports/Sales.vue": {
+    "file": "assets/Sales-B5ADX7cR.js",
+    "name": "Sales",
+    "src": "resources/js/Pages/Reports/Sales.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_AppLayout-B6pkISGP.js"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-GofA7mUa.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/Auth/Login.vue",
+      "resources/js/Pages/Auth/Register.vue",
+      "resources/js/Pages/Customers/Index.vue",
+      "resources/js/Pages/Dashboard.vue",
+      "resources/js/Pages/Inventory/Index.vue",
+      "resources/js/Pages/Pos/Index.vue",
+      "resources/js/Pages/Products/Index.vue",
+      "resources/js/Pages/Reports/Sales.vue"
+    ],
+    "css": [
+      "assets/app-Y8EcrCur.css"
+    ]
+  }
+}

@@ -6,16 +6,30 @@
         "build": "vite build"
     },
     "devDependencies": {
+        "@inertiajs/vue3": "^3.6.0",
+        "@tailwindcss/postcss": "^4.3.2",
         "@vitejs/plugin-vue": "^5.0",
-        "autoprefixer": "^10.4",
+        "autoprefixer": "^10.5.2",
         "axios": "^1.7",
         "laravel-vite-plugin": "^1.0",
-        "tailwindcss": "^4.0",
-        "vite": "^5.0",
+        "postcss": "^8.5.16",
+        "postcss-cli": "^11.0.1",
+        "tailwindcss": "^4.3.2",
+        "vite": "^8.1.3",
         "vue": "^3.4"
     },
     "dependencies": {
-        "@inertiajs/vue3": "^1.0",
+        "@types/node": "^26.1.0",
         "pinia": "^2.1"
-    }
+    },
+    "name": "toko-pos",
+    "version": "1.0.0",
+    "description": "Laravel 13 + Vue 3 + Inertia.js multi-tenant Point of Sale system with AI assistant.",
+    "main": "vite.config.js",
+    "directories": {
+        "test": "tests"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
 }
