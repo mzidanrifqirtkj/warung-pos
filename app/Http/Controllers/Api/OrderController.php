@@ -15,7 +15,7 @@ final class OrderController extends Controller
 {
     public function index(): JsonResponse
     {
-        return response()->json(Sale::with('items')->paginate(20));
+        return response()->json(Sale::with('items', 'customer')->paginate(20));
     }
 
     public function store(Request $request, CreateSaleAction $action): JsonResponse

@@ -19,6 +19,11 @@ abstract class TestCase extends BaseTestCase
             '--path' => ['database/migrations', 'database/migrations/tenant'],
             '--force' => true,
         ]);
+
+        // Disable CSRF for all tests (stateless test env)
+        $this->withoutMiddleware(
+            \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class
+        );
     }
 
     protected function tearDown(): void

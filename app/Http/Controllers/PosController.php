@@ -53,7 +53,16 @@ class PosController extends Controller
                 'note'           => $data['note'] ?? null,
             ]);
 
+            // Batch-load all products to avoid N+1 per item
+            $productIds = collect($data['items'])->pluck('product_id');
+            $products = Product::whereIn('id', $productIds)->get()->keyBy('id');
+
             foreach ($data['items'] as $item) {
+                $product = $products->get($item['product_id']);
+                if (! $product) {
+                    throw new \App\Exceptions\DomainException("Product {$item['product_id']} not found");
+                }
+
                 SaleItem::create([
                     'sale_id'    => $sale->id,
                     'product_id' => $item['product_id'],
@@ -62,7 +71,6 @@ class PosController extends Controller
                     'subtotal'   => $item['quantity'] * $item['unit_price'],
                 ]);
 
-                $product = Product::findOrFail($item['product_id']);
                 $before  = $product->stock;
                 $product->decrement('stock', $item['quantity']);
 

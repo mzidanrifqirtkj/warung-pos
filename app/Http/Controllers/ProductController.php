@@ -13,7 +13,7 @@ class ProductController extends Controller
 {
     public function index(): Response
     {
-        $products = Product::paginate(20);
+        $products = Product::with('category')->paginate(20);
         return Inertia::render('Products/Index', ['products' => $products]);
     }
 

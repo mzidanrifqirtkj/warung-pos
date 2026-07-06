@@ -2,68 +2,83 @@
 
 declare(strict_types=1);
 
+namespace Tests;
+
 use App\Models\Customer;
-use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
-beforeEach(function () {
-    $this->user = User::factory()->create();
-    $this->actingAs($this->user);
-});
+class CustomerTest extends TestCase
+{
+    use RefreshDatabase;
 
-test('can list customers', function () {
-    Customer::factory(3)->create();
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class);
+    }
 
-    $response = $this->get(route('customers.index'));
+    public function test_can_list_customers()
+    {
+        Customer::factory(3)->create();
 
-    $response->assertOk();
-});
+        $response = $this->get(route('customers.index'));
 
-test('can create customer', function () {
-    $response = $this->post(route('customers.store'), [
-        'name'  => 'John Doe',
-        'email' => 'john@example.com',
-        'phone' => '08123456789',
-    ]);
+        $response->assertOk();
+    }
 
-    $response->assertRedirect(route('customers.index'));
-    expect(Customer::where('email', 'john@example.com')->exists())->toBeTrue();
-});
+    public function test_can_create_customer()
+    {
+        $response = $this->post(route('customers.store'), [
+            'name'  => 'John Doe',
+            'email' => 'john@example.com',
+            'phone' => '08123456789',
+        ]);
 
-test('customer requires name', function () {
-    $response = $this->post(route('customers.store'), [
-        'email' => 'no@name.com',
-    ]);
+        $response->assertRedirect(route('customers.index'));
+        expect(Customer::where('email', 'john@example.com')->exists())->toBeTrue();
+    }
 
-    $response->assertSessionHasErrors('name');
-});
+    public function test_customer_requires_name()
+    {
+        $response = $this->post(route('customers.store'), [
+            'email' => 'no@name.com',
+        ]);
 
-test('customer email must be unique', function () {
-    Customer::factory()->create(['email' => 'dup@example.com']);
+        $response->assertSessionHasErrors('name');
+    }
 
-    $response = $this->post(route('customers.store'), [
-        'name'  => 'Dupe',
-        'email' => 'dup@example.com',
-    ]);
+    public function test_customer_email_must_be_unique()
+    {
+        Customer::factory()->create(['email' => 'dup@example.com']);
 
-    $response->assertSessionHasErrors('email');
-});
+        $response = $this->post(route('customers.store'), [
+            'name'  => 'Dupe',
+            'email' => 'dup@example.com',
+        ]);
 
-test('can update customer', function () {
-    $customer = Customer::factory()->create();
+        $response->assertSessionHasErrors('email');
+    }
 
-    $response = $this->put(route('customers.update', $customer->id), [
-        'name' => 'Updated Name',
-    ]);
+    public function test_can_update_customer()
+    {
+        $customer = Customer::factory()->create();
 
-    $response->assertRedirect(route('customers.index'));
-    expect($customer->fresh()->name)->toBe('Updated Name');
-});
+        $response = $this->put(route('customers.update', $customer->id), [
+            'name' => 'Updated Name',
+        ]);
 
-test('can delete customer', function () {
-    $customer = Customer::factory()->create();
+        $response->assertRedirect(route('customers.index'));
+        expect($customer->fresh()->name)->toBe('Updated Name');
+    }
 
-    $response = $this->delete(route('customers.destroy', $customer->id));
+    public function test_can_delete_customer()
+    {
+        $customer = Customer::factory()->create();
 
-    $response->assertRedirect(route('customers.index'));
-    expect(Customer::find($customer->id))->toBeNull();
-});
+        $response = $this->delete(route('customers.destroy', $customer->id));
+
+        $response->assertRedirect(route('customers.index'));
+        expect(Customer::find($customer->id))->toBeNull();
+    }
+}

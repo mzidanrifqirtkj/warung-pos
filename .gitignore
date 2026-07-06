@@ -16,6 +16,7 @@ yarn-error.log
 /.idea
 /.vscode
 /bootstrap/cache/*.php
+/bootstrap/cache/**/*.php
 
 storage/framework/views/*.php
 storage/logs/*.log

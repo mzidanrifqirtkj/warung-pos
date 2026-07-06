@@ -16,7 +16,7 @@ final class ProductController extends Controller
 {
     public function index(): JsonResponse
     {
-        return response()->json(Product::paginate(20));
+        return response()->json(Product::with('category')->paginate(20));
     }
 
     public function store(Request $request, CreateProductAction $action): JsonResponse
