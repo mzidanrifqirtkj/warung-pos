@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Services\AIAssistant;
+namespace App\Services\AIAssistant\CostTracker;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

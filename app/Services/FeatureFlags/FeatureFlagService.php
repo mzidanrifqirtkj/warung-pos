@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\FeatureFlags;
 
-use App\Enums\FeatureFlagEnum;
+use App\Services\FeatureFlags\FeatureFlagEnum;
 use App\Models\TenantSetting;
 use Illuminate\Support\Facades\Cache;
 

@@ -36,7 +36,9 @@ jobs:
           coverage: none
 
       - name: Install Composer deps
-        run: composer install --no-interaction --no-progress
+        run: |
+          mkdir -p bootstrap/cache
+          composer install --no-interaction --no-progress
 
       - name: Lint (Pint)
         run: vendor/bin/pint --test
