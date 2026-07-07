@@ -14,12 +14,12 @@ final class CustomerFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'         => fake()->name(),
-            'email'        => fake()->unique()->safeEmail(),
-            'phone'        => fake()->phoneNumber(),
-            'address'      => fake()->address(),
+            'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
+            'phone' => fake()->phoneNumber(),
+            'address' => fake()->address(),
             'credit_limit' => fake()->randomFloat(2, 0, 10_000_000),
-            'points'       => fake()->numberBetween(0, 1000),
+            'points' => fake()->numberBetween(0, 1000),
         ];
     }
 }

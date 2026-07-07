@@ -8,13 +8,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
-use Stancl\Tenancy\Contracts\SyncMaster;
 
 /**
- * @property int         $id
- * @property string      $name
- * @property string      $email
- * @property string      $password
+ * @property int $id
+ * @property string $name
+ * @property string $email
+ * @property string $password
  * @property string|null $tenant_id
  */
 final class User extends Authenticatable
@@ -37,7 +36,7 @@ final class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password'          => 'hashed',
+            'password' => 'hashed',
         ];
     }
 }

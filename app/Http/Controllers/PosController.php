@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\DomainException;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleItem;
@@ -24,33 +25,33 @@ class PosController extends Controller
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'customer_id'    => 'nullable|exists:customers,id',
+            'customer_id' => 'nullable|exists:customers,id',
             'payment_method' => 'required|in:cash,transfer,qris,credit',
-            'paid'           => 'required|numeric|min:0',
-            'items'          => 'required|array|min:1',
+            'paid' => 'required|numeric|min:0',
+            'items' => 'required|array|min:1',
             'items.*.product_id' => 'required|exists:products,id',
-            'items.*.quantity'   => 'required|integer|min:1',
+            'items.*.quantity' => 'required|integer|min:1',
             'items.*.unit_price' => 'required|numeric|min:0',
-            'note'           => 'nullable|string',
+            'note' => 'nullable|string',
         ]);
 
         $sale = DB::transaction(function () use ($data) {
             $subtotal = collect($data['items'])->sum(fn ($i) => $i['quantity'] * $i['unit_price']);
-            $total    = $subtotal;
+            $total = $subtotal;
 
             $sale = Sale::create([
-                'customer_id'    => $data['customer_id'] ?? null,
-                'user_id'        => auth()->id() ?? 1,
-                'invoice_no'     => 'INV-' . now()->format('YmdHis'),
-                'status'         => 'paid',
+                'customer_id' => $data['customer_id'] ?? null,
+                'user_id' => auth()->id() ?? 1,
+                'invoice_no' => 'INV-'.now()->format('YmdHis'),
+                'status' => 'paid',
                 'payment_method' => $data['payment_method'],
-                'subtotal'       => $subtotal,
-                'discount'       => 0,
-                'tax'            => 0,
-                'total'          => $total,
-                'paid'           => $data['paid'],
-                'change'         => $data['paid'] - $total,
-                'note'           => $data['note'] ?? null,
+                'subtotal' => $subtotal,
+                'discount' => 0,
+                'tax' => 0,
+                'total' => $total,
+                'paid' => $data['paid'],
+                'change' => $data['paid'] - $total,
+                'note' => $data['note'] ?? null,
             ]);
 
             // Batch-load all products to avoid N+1 per item
@@ -60,27 +61,27 @@ class PosController extends Controller
             foreach ($data['items'] as $item) {
                 $product = $products->get($item['product_id']);
                 if (! $product) {
-                    throw new \App\Exceptions\DomainException("Product {$item['product_id']} not found");
+                    throw new DomainException("Product {$item['product_id']} not found");
                 }
 
                 SaleItem::create([
-                    'sale_id'    => $sale->id,
+                    'sale_id' => $sale->id,
                     'product_id' => $item['product_id'],
-                    'quantity'   => $item['quantity'],
+                    'quantity' => $item['quantity'],
                     'unit_price' => $item['unit_price'],
-                    'subtotal'   => $item['quantity'] * $item['unit_price'],
+                    'subtotal' => $item['quantity'] * $item['unit_price'],
                 ]);
 
-                $before  = $product->stock;
+                $before = $product->stock;
                 $product->decrement('stock', $item['quantity']);
 
                 StockMovement::create([
-                    'product_id'   => $product->id,
-                    'type'         => 'out',
-                    'quantity'     => $item['quantity'],
+                    'product_id' => $product->id,
+                    'type' => 'out',
+                    'quantity' => $item['quantity'],
                     'stock_before' => $before,
-                    'stock_after'  => $before - $item['quantity'],
-                    'reference'    => 'sale:' . $sale->id,
+                    'stock_after' => $before - $item['quantity'],
+                    'reference' => 'sale:'.$sale->id,
                 ]);
             }
 

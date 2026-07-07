@@ -15,29 +15,29 @@ beforeEach(function () {
 test('generates sales report with data', function () {
     $product = Product::factory()->create(['selling_price' => 10000, 'cost_price' => 5000]);
     $sale = Sale::create([
-        'user_id'        => $this->user->id,
-        'invoice_no'     => 'INV-RPTGEN-001',
-        'status'         => 'paid',
+        'user_id' => $this->user->id,
+        'invoice_no' => 'INV-RPTGEN-001',
+        'status' => 'paid',
         'payment_method' => 'cash',
-        'subtotal'       => 20000,
-        'discount'       => 0,
-        'tax'            => 0,
-        'total'          => 20000,
-        'paid'           => 20000,
-        'change'         => 0,
+        'subtotal' => 20000,
+        'discount' => 0,
+        'tax' => 0,
+        'total' => 20000,
+        'paid' => 20000,
+        'change' => 0,
     ]);
     SaleItem::create([
-        'sale_id'    => $sale->id,
+        'sale_id' => $sale->id,
         'product_id' => $product->id,
-        'quantity'   => 2,
+        'quantity' => 2,
         'unit_price' => 10000,
-        'discount'   => 0,
-        'subtotal'   => 20000,
+        'discount' => 0,
+        'subtotal' => 20000,
     ]);
 
-    $result = (new GenerateSalesReportAction())->execute([
+    $result = (new GenerateSalesReportAction)->execute([
         'from' => now()->subDay()->toDateString(),
-        'to'   => now()->addDay()->toDateString(),
+        'to' => now()->addDay()->toDateString(),
     ]);
 
     expect($result['success'])->toBeTrue();
@@ -48,9 +48,9 @@ test('generates sales report with data', function () {
 });
 
 test('generates empty report when no sales', function () {
-    $result = (new GenerateSalesReportAction())->execute([
+    $result = (new GenerateSalesReportAction)->execute([
         'from' => now()->subYear()->toDateString(),
-        'to'   => now()->subYear()->subDay()->toDateString(),
+        'to' => now()->subYear()->subDay()->toDateString(),
     ]);
 
     expect($result['success'])->toBeTrue();

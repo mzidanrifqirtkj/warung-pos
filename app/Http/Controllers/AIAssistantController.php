@@ -15,7 +15,7 @@ class AIAssistantController extends Controller
     public function chat(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'message'  => 'required|string|max:2000',
+            'message' => 'required|string|max:2000',
             'messages' => 'nullable|array',
         ]);
 
@@ -24,7 +24,7 @@ class AIAssistantController extends Controller
 
         $response = Http::timeout(30)
             ->post(self::GATEWAY_URL, [
-                'model'    => 'claude-sonnet-4-6',
+                'model' => 'claude-sonnet-4-6',
                 'messages' => $messages,
                 'max_tokens' => 1024,
             ]);
@@ -36,7 +36,7 @@ class AIAssistantController extends Controller
         $body = $response->json();
 
         return response()->json([
-            'reply'    => $body['choices'][0]['message']['content'] ?? '',
+            'reply' => $body['choices'][0]['message']['content'] ?? '',
             'messages' => array_merge($messages, [['role' => 'assistant', 'content' => $body['choices'][0]['message']['content'] ?? '']]),
         ]);
     }

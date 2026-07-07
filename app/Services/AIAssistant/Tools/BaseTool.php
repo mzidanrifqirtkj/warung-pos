@@ -20,7 +20,7 @@ abstract class BaseTool
     /**
      * Execute the tool and return a serialisable result.
      *
-     * @param  array<string, mixed> $arguments
+     * @param  array<string, mixed>  $arguments
      * @return array<string, mixed>
      */
     abstract public function execute(Tenant $tenant, array $arguments): array;
@@ -29,8 +29,8 @@ abstract class BaseTool
     public function definition(): array
     {
         return [
-            'name'         => $this->name(),
-            'description'  => $this->description(),
+            'name' => $this->name(),
+            'description' => $this->description(),
             'input_schema' => $this->inputSchema(),
         ];
     }

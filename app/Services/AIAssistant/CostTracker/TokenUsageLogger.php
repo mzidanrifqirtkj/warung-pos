@@ -16,7 +16,7 @@ final class TokenUsageLogger
         }
 
         Log::channel('daily')->info('AI token usage', [
-            'tenant_id'    => $tenantId,
+            'tenant_id' => $tenantId,
             'input_tokens' => $usage['input_tokens'] ?? 0,
             'output_tokens' => $usage['output_tokens'] ?? 0,
         ]);
@@ -24,10 +24,10 @@ final class TokenUsageLogger
         // Persist to DB for billing (best-effort, non-blocking)
         try {
             DB::table('ai_token_logs')->insert([
-                'tenant_id'     => $tenantId,
-                'input_tokens'  => $usage['input_tokens'] ?? 0,
+                'tenant_id' => $tenantId,
+                'input_tokens' => $usage['input_tokens'] ?? 0,
                 'output_tokens' => $usage['output_tokens'] ?? 0,
-                'created_at'    => now(),
+                'created_at' => now(),
             ]);
         } catch (\Throwable $e) {
             Log::warning('Failed to persist token log', ['error' => $e->getMessage()]);

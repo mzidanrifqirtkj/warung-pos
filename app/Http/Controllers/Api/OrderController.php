@@ -21,18 +21,18 @@ final class OrderController extends Controller
     public function store(Request $request, CreateSaleAction $action): JsonResponse
     {
         $data = $request->validate([
-            'user_id'        => 'required|integer',
-            'customer_id'    => 'nullable|integer|exists:customers,id',
+            'user_id' => 'required|integer',
+            'customer_id' => 'nullable|integer|exists:customers,id',
             'payment_method' => 'nullable|string|in:cash,transfer,qris,credit',
-            'discount'       => 'nullable|numeric|min:0',
-            'tax'            => 'nullable|numeric|min:0',
-            'paid'           => 'nullable|numeric|min:0',
-            'note'           => 'nullable|string',
-            'items'          => 'required|array|min:1',
+            'discount' => 'nullable|numeric|min:0',
+            'tax' => 'nullable|numeric|min:0',
+            'paid' => 'nullable|numeric|min:0',
+            'note' => 'nullable|string',
+            'items' => 'required|array|min:1',
             'items.*.product_id' => 'required|integer|exists:products,id',
-            'items.*.quantity'   => 'required|integer|min:1',
+            'items.*.quantity' => 'required|integer|min:1',
             'items.*.unit_price' => 'required|numeric|min:0',
-            'items.*.discount'   => 'nullable|numeric|min:0',
+            'items.*.discount' => 'nullable|numeric|min:0',
         ]);
 
         return response()->json($action->execute($data), 201);

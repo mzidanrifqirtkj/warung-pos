@@ -34,12 +34,12 @@ class InventoryController extends Controller
     {
         $data = $request->validate([
             'product_id' => 'required|integer|exists:products,id',
-            'type'       => 'required|string|in:in,out,adjustment,opname',
-            'quantity'   => 'required|integer|min:1',
-            'note'       => 'nullable|string|max:500',
+            'type' => 'required|string|in:in,out,adjustment,opname',
+            'quantity' => 'required|integer|min:1',
+            'note' => 'nullable|string|max:500',
         ]);
 
-        $result = (new AdjustStockAction())->execute($data + ['user_id' => $request->user()?->id]);
+        $result = (new AdjustStockAction)->execute($data + ['user_id' => $request->user()?->id]);
 
         return redirect()->route('inventory.index')
             ->with('success', $result['message'] ?? 'Stock adjusted.');

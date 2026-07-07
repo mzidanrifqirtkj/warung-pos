@@ -10,17 +10,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property int         $id
- * @property int         $user_id      Cashier
- * @property string      $invoice_no
- * @property string      $status       pending|paid|cancelled|refunded
- * @property string      $payment_method cash|transfer|qris|credit
- * @property float       $subtotal
- * @property float       $discount
- * @property float       $tax
- * @property float       $total
- * @property float       $paid
- * @property float       $change
+ * @property int $id
+ * @property int $user_id Cashier
+ * @property string $invoice_no
+ * @property string $status pending|paid|cancelled|refunded
+ * @property string $payment_method cash|transfer|qris|credit
+ * @property float $subtotal
+ * @property float $discount
+ * @property float $tax
+ * @property float $total
+ * @property float $paid
+ * @property float $change
  * @property string|null $note
  */
 final class Sale extends Model
@@ -36,10 +36,10 @@ final class Sale extends Model
     protected $casts = [
         'subtotal' => 'float',
         'discount' => 'float',
-        'tax'      => 'float',
-        'total'    => 'float',
-        'paid'     => 'float',
-        'change'   => 'float',
+        'tax' => 'float',
+        'total' => 'float',
+        'paid' => 'float',
+        'change' => 'float',
     ];
 
     public function cashier(): BelongsTo

@@ -27,7 +27,7 @@ final class ProductAffinityEngine
             $results = DB::table('sale_items as a')
                 ->join('sale_items as b', function ($join) use ($productId) {
                     $join->on('a.sale_id', '=', 'b.sale_id')
-                         ->where('b.product_id', '!=', $productId);
+                        ->where('b.product_id', '!=', $productId);
                 })
                 ->join('products', 'products.id', '=', 'a.product_id')
                 ->where('b.product_id', $productId)
@@ -37,9 +37,9 @@ final class ProductAffinityEngine
                 ->limit($limit)
                 ->get();
 
-            return $results->map(fn($r) => [
-                'product_id'     => $r->product_id,
-                'name'           => $r->name,
+            return $results->map(fn ($r) => [
+                'product_id' => $r->product_id,
+                'name' => $r->name,
                 'affinity_score' => (int) $r->affinity_score,
             ])->toArray();
         });

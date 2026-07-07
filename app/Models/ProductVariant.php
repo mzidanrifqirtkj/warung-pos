@@ -9,14 +9,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int         $id
- * @property int         $product_id
- * @property string      $name       E.g. "Red - L"
+ * @property int $id
+ * @property int $product_id
+ * @property string $name E.g. "Red - L"
  * @property string|null $sku
  * @property string|null $barcode
- * @property float       $price_modifier
- * @property int         $stock
- * @property array|null  $attributes  E.g. {"color":"Red","size":"L"}
+ * @property float $price_modifier
+ * @property int $stock
+ * @property array|null $attributes E.g. {"color":"Red","size":"L"}
  */
 final class ProductVariant extends Model
 {
@@ -29,8 +29,8 @@ final class ProductVariant extends Model
 
     protected $casts = [
         'price_modifier' => 'float',
-        'stock'          => 'integer',
-        'attributes'     => 'array',
+        'stock' => 'integer',
+        'attributes' => 'array',
     ];
 
     public function product(): BelongsTo

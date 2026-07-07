@@ -23,7 +23,7 @@ class AuthenticatedSessionController extends Controller
             'password' => ['required'],
         ]);
 
-        if (!auth()->attempt($credentials, $request->boolean('remember'))) {
+        if (! auth()->attempt($credentials, $request->boolean('remember'))) {
             return back()->withErrors(['email' => 'Invalid credentials']);
         }
 

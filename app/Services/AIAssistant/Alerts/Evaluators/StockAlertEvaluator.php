@@ -18,12 +18,12 @@ final class StockAlertEvaluator
             ->whereColumn('stock', '<=', 'min_stock')
             ->where('is_active', true)
             ->get(['id', 'name', 'stock', 'min_stock'])
-            ->map(fn($p) => [
-                'type'         => 'low_stock',
-                'product_id'   => $p->id,
+            ->map(fn ($p) => [
+                'type' => 'low_stock',
+                'product_id' => $p->id,
                 'product_name' => $p->name,
-                'stock'        => $p->stock,
-                'min_stock'    => $p->min_stock,
+                'stock' => $p->stock,
+                'min_stock' => $p->min_stock,
             ])
             ->toArray();
     }

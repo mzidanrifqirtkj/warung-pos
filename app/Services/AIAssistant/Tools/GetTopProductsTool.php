@@ -22,12 +22,12 @@ final class GetTopProductsTool extends BaseTool
     public function inputSchema(): array
     {
         return [
-            'type'       => 'object',
+            'type' => 'object',
             'properties' => [
                 'start_date' => ['type' => 'string', 'description' => 'Start date (Y-m-d)'],
-                'end_date'   => ['type' => 'string', 'description' => 'End date (Y-m-d)'],
-                'limit'      => ['type' => 'integer', 'description' => 'Number of products to return', 'default' => 10],
-                'order_by'   => ['type' => 'string', 'enum' => ['quantity', 'revenue'], 'default' => 'revenue'],
+                'end_date' => ['type' => 'string', 'description' => 'End date (Y-m-d)'],
+                'limit' => ['type' => 'integer', 'description' => 'Number of products to return', 'default' => 10],
+                'order_by' => ['type' => 'string', 'enum' => ['quantity', 'revenue'], 'default' => 'revenue'],
             ],
             'required' => ['start_date', 'end_date'],
         ];
@@ -35,15 +35,15 @@ final class GetTopProductsTool extends BaseTool
 
     public function execute(Tenant $tenant, array $arguments): array
     {
-        $limit   = (int) ($arguments['limit'] ?? 10);
+        $limit = (int) ($arguments['limit'] ?? 10);
         $orderBy = $arguments['order_by'] ?? 'revenue';
 
         $rows = DB::table('sale_items')
             ->join('sales', 'sales.id', '=', 'sale_items.sale_id')
             ->join('products', 'products.id', '=', 'sale_items.product_id')
             ->whereBetween('sales.created_at', [
-                $arguments['start_date'] . ' 00:00:00',
-                $arguments['end_date'] . ' 23:59:59',
+                $arguments['start_date'].' 00:00:00',
+                $arguments['end_date'].' 23:59:59',
             ])
             ->where('sales.status', 'paid')
             ->groupBy('products.id', 'products.name')
@@ -53,11 +53,11 @@ final class GetTopProductsTool extends BaseTool
             ->get();
 
         return [
-            'products' => $rows->map(fn($r) => [
-                'id'       => $r->id,
-                'name'     => $r->name,
+            'products' => $rows->map(fn ($r) => [
+                'id' => $r->id,
+                'name' => $r->name,
                 'quantity' => (int) $r->quantity,
-                'revenue'  => round((float) $r->revenue, 2),
+                'revenue' => round((float) $r->revenue, 2),
             ])->toArray(),
         ];
     }

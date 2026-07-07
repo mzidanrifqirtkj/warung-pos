@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\FeatureFlags;
 
-use App\Services\FeatureFlags\FeatureFlagEnum;
+use App\Models\Tenant;
 use App\Models\TenantSetting;
 use Illuminate\Support\Facades\Cache;
 
@@ -26,7 +26,7 @@ final class FeatureFlagService
             }
 
             // Fall back to tier defaults from config
-            $tenant = \App\Models\Tenant::find($tenantId);
+            $tenant = Tenant::find($tenantId);
             $tier = $tenant?->data['tier'] ?? 'warung';
 
             return (bool) config("features.tiers.{$tier}.{$flag->value}", false);

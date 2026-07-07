@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\Customer;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,7 +16,7 @@ class CustomerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class);
+        $this->withoutMiddleware(VerifyCsrfToken::class);
     }
 
     public function test_can_list_customers()
@@ -30,7 +31,7 @@ class CustomerTest extends TestCase
     public function test_can_create_customer()
     {
         $response = $this->post(route('customers.store'), [
-            'name'  => 'John Doe',
+            'name' => 'John Doe',
             'email' => 'john@example.com',
             'phone' => '08123456789',
         ]);
@@ -53,7 +54,7 @@ class CustomerTest extends TestCase
         Customer::factory()->create(['email' => 'dup@example.com']);
 
         $response = $this->post(route('customers.store'), [
-            'name'  => 'Dupe',
+            'name' => 'Dupe',
             'email' => 'dup@example.com',
         ]);
 

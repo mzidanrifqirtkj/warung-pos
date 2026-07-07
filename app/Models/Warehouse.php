@@ -10,11 +10,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int         $id
- * @property string      $name
+ * @property int $id
+ * @property string $name
  * @property string|null $address
  * @property string|null $phone
- * @property bool        $is_active
+ * @property bool $is_active
  */
 final class Warehouse extends Model
 {

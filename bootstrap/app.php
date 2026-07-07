@@ -2,9 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\TenantScopeMiddleware;
+use App\Providers\AppServiceProvider;
+use App\Providers\Filament\AdminPanelProvider;
 use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Spatie\Permission\Middleware\RoleMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -13,12 +18,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->appendToGroup('web', \App\Http\Middleware\TenantScopeMiddleware::class);
+        $middleware->appendToGroup('web', TenantScopeMiddleware::class);
 
         $middleware->alias([
-            'tenant' => \App\Http\Middleware\TenantScopeMiddleware::class,
-            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
-            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+            'tenant' => TenantScopeMiddleware::class,
+            'role' => RoleMiddleware::class,
+            'permission' => PermissionMiddleware::class,
         ]);
 
         if (env('APP_ENV') === 'testing') {
@@ -29,7 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withProviders([
-        \App\Providers\AppServiceProvider::class,
-        \App\Providers\Filament\AdminPanelProvider::class,
+        AppServiceProvider::class,
+        AdminPanelProvider::class,
     ])
     ->create();

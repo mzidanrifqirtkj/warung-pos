@@ -16,17 +16,17 @@ final class CreateProductAction
             $sku = $data['sku'] ?? $this->generateSku($data['name']);
 
             $product = Product::create([
-                'name'          => $data['name'],
-                'sku'           => $sku,
-                'barcode'       => $data['barcode'] ?? null,
-                'description'   => $data['description'] ?? null,
-                'cost_price'    => $data['cost_price'] ?? 0,
+                'name' => $data['name'],
+                'sku' => $sku,
+                'barcode' => $data['barcode'] ?? null,
+                'description' => $data['description'] ?? null,
+                'cost_price' => $data['cost_price'] ?? 0,
                 'selling_price' => $data['selling_price'],
-                'stock'         => $data['stock'] ?? 0,
-                'min_stock'     => $data['min_stock'] ?? 0,
-                'variants'      => $data['variants'] ?? null,
-                'image'         => $data['image'] ?? null,
-                'is_active'     => $data['is_active'] ?? true,
+                'stock' => $data['stock'] ?? 0,
+                'min_stock' => $data['min_stock'] ?? 0,
+                'variants' => $data['variants'] ?? null,
+                'image' => $data['image'] ?? null,
+                'is_active' => $data['is_active'] ?? true,
             ]);
 
             Log::info('Product created', ['product_id' => $product->id, 'sku' => $product->sku]);

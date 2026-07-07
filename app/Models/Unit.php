@@ -9,10 +9,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property int         $id
- * @property string      $name       E.g. pcs, kg, dus, lusin
+ * @property int $id
+ * @property string $name E.g. pcs, kg, dus, lusin
  * @property string|null $symbol
- * @property float       $base_value Conversion factor to base unit
+ * @property float $base_value Conversion factor to base unit
  */
 final class Unit extends Model
 {

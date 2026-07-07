@@ -9,15 +9,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int         $id
- * @property int         $product_id
- * @property int|null    $warehouse_id
- * @property int|null    $user_id
- * @property string      $type         in|out|adjustment|opname
- * @property int         $quantity
- * @property int         $stock_before
- * @property int         $stock_after
- * @property string|null $reference     E.g. "sale:123" or "po:45"
+ * @property int $id
+ * @property int $product_id
+ * @property int|null $warehouse_id
+ * @property int|null $user_id
+ * @property string $type in|out|adjustment|opname
+ * @property int $quantity
+ * @property int $stock_before
+ * @property int $stock_after
+ * @property string|null $reference E.g. "sale:123" or "po:45"
  * @property string|null $note
  */
 final class StockMovement extends Model
@@ -32,9 +32,9 @@ final class StockMovement extends Model
     ];
 
     protected $casts = [
-        'quantity'     => 'integer',
+        'quantity' => 'integer',
         'stock_before' => 'integer',
-        'stock_after'  => 'integer',
+        'stock_after' => 'integer',
     ];
 
     public function product(): BelongsTo

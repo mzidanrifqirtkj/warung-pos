@@ -9,13 +9,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int    $id
- * @property int    $sale_id
- * @property int    $product_id
- * @property int    $quantity
- * @property float  $unit_price
- * @property float  $discount
- * @property float  $subtotal
+ * @property int $id
+ * @property int $sale_id
+ * @property int $product_id
+ * @property int $quantity
+ * @property float $unit_price
+ * @property float $discount
+ * @property float $subtotal
  */
 final class SaleItem extends Model
 {
@@ -27,10 +27,10 @@ final class SaleItem extends Model
     ];
 
     protected $casts = [
-        'quantity'   => 'integer',
+        'quantity' => 'integer',
         'unit_price' => 'float',
-        'discount'   => 'float',
-        'subtotal'   => 'float',
+        'discount' => 'float',
+        'subtotal' => 'float',
     ];
 
     public function sale(): BelongsTo

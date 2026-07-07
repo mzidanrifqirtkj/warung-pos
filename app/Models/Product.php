@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -21,12 +22,12 @@ final class Product extends Model
     ];
 
     protected $casts = [
-        'cost_price'    => 'float',
+        'cost_price' => 'float',
         'selling_price' => 'float',
-        'stock'         => 'integer',
-        'min_stock'     => 'integer',
-        'variants'      => 'array',
-        'is_active'     => 'boolean',
+        'stock' => 'integer',
+        'min_stock' => 'integer',
+        'variants' => 'array',
+        'is_active' => 'boolean',
     ];
 
     public function isLowStock(): bool
@@ -44,7 +45,7 @@ final class Product extends Model
         return $this->hasMany(StockMovement::class);
     }
 
-    public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }

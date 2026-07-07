@@ -14,14 +14,14 @@ beforeEach(function () {
 
 test('adjusts stock in (increment)', function () {
     $product = Product::factory()->create(['stock' => 10]);
-    $action  = new AdjustStockAction();
+    $action = new AdjustStockAction;
 
     $result = $action->execute([
         'product_id' => $product->id,
-        'quantity'   => 5,
-        'type'       => 'in',
-        'user_id'    => $this->user->id,
-        'note'       => 'Restock',
+        'quantity' => 5,
+        'type' => 'in',
+        'user_id' => $this->user->id,
+        'note' => 'Restock',
     ]);
 
     expect($result['success'])->toBeTrue();
@@ -32,13 +32,13 @@ test('adjusts stock in (increment)', function () {
 
 test('adjusts stock out (decrement)', function () {
     $product = Product::factory()->create(['stock' => 10]);
-    $action  = new AdjustStockAction();
+    $action = new AdjustStockAction;
 
     $action->execute([
         'product_id' => $product->id,
-        'quantity'   => 4,
-        'type'       => 'out',
-        'user_id'    => $this->user->id,
+        'quantity' => 4,
+        'type' => 'out',
+        'user_id' => $this->user->id,
     ]);
 
     expect($product->fresh()->stock)->toBe(6);
@@ -46,12 +46,12 @@ test('adjusts stock out (decrement)', function () {
 
 test('opname sets stock to exact value', function () {
     $product = Product::factory()->create(['stock' => 50]);
-    $action  = new AdjustStockAction();
+    $action = new AdjustStockAction;
 
     $action->execute([
         'product_id' => $product->id,
-        'quantity'   => 30,
-        'type'       => 'opname',
+        'quantity' => 30,
+        'type' => 'opname',
     ]);
 
     expect($product->fresh()->stock)->toBe(30);
@@ -59,25 +59,25 @@ test('opname sets stock to exact value', function () {
 
 test('throws when adjustment results in negative stock', function () {
     $product = Product::factory()->create(['stock' => 3]);
-    $action  = new AdjustStockAction();
+    $action = new AdjustStockAction;
 
     expect(fn () => $action->execute([
         'product_id' => $product->id,
-        'quantity'   => 10,
-        'type'       => 'out',
+        'quantity' => 10,
+        'type' => 'out',
     ]))->toThrow(DomainException::class, 'negative stock');
 });
 
 test('creates stock movement record', function () {
     $product = Product::factory()->create(['stock' => 20]);
-    $action  = new AdjustStockAction();
+    $action = new AdjustStockAction;
 
     $action->execute([
         'product_id' => $product->id,
-        'quantity'   => 5,
-        'type'       => 'adjustment',
-        'reference'  => 'manual:test',
-        'note'       => 'Manual test adjustment',
+        'quantity' => 5,
+        'type' => 'adjustment',
+        'reference' => 'manual:test',
+        'note' => 'Manual test adjustment',
     ]);
 
     expect(StockMovement::where('product_id', $product->id)->where('reference', 'manual:test')->exists())->toBeTrue();

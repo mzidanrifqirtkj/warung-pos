@@ -9,10 +9,10 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Stores per-tenant feature flag overrides and settings.
  *
- * @property int         $id
- * @property string      $tenant_id
- * @property string      $key
- * @property mixed       $value
+ * @property int $id
+ * @property string $tenant_id
+ * @property string $key
+ * @property mixed $value
  * @property string|null $description
  */
 final class TenantSetting extends Model

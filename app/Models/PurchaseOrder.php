@@ -11,12 +11,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int         $id
- * @property int         $supplier_id
- * @property int         $user_id
- * @property string      $po_number
- * @property string      $status      draft|ordered|partial|received|cancelled
- * @property float       $total
+ * @property int $id
+ * @property int $supplier_id
+ * @property int $user_id
+ * @property string $po_number
+ * @property string $status draft|ordered|partial|received|cancelled
+ * @property float $total
  * @property string|null $expected_at
  * @property string|null $received_at
  * @property string|null $note
@@ -31,7 +31,7 @@ final class PurchaseOrder extends Model
     ];
 
     protected $casts = [
-        'total'       => 'float',
+        'total' => 'float',
         'expected_at' => 'date',
         'received_at' => 'date',
     ];

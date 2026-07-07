@@ -6,13 +6,13 @@ use App\Actions\Customer\CreateCustomerAction;
 use App\Models\Customer;
 
 test('creates customer with all fields', function () {
-    $result = (new CreateCustomerAction())->execute([
-        'name'         => 'Jane Doe',
-        'phone'        => '0811111111',
-        'email'        => 'jane@example.com',
-        'address'      => 'Jl. Merdeka No.1',
+    $result = (new CreateCustomerAction)->execute([
+        'name' => 'Jane Doe',
+        'phone' => '0811111111',
+        'email' => 'jane@example.com',
+        'address' => 'Jl. Merdeka No.1',
         'credit_limit' => 500000,
-        'points'       => 100,
+        'points' => 100,
     ]);
 
     expect($result['success'])->toBeTrue();
@@ -23,7 +23,7 @@ test('creates customer with all fields', function () {
 });
 
 test('creates customer with minimal fields', function () {
-    $result = (new CreateCustomerAction())->execute([
+    $result = (new CreateCustomerAction)->execute([
         'name' => 'Minimal Customer',
     ]);
 

@@ -32,8 +32,8 @@ test('can adjust stock in', function () {
 
     $response = $this->post(route('inventory.adjust'), [
         'product_id' => $product->id,
-        'type'       => 'in',
-        'quantity'   => 5,
+        'type' => 'in',
+        'quantity' => 5,
     ]);
 
     $response->assertRedirect(route('inventory.index'));
@@ -50,11 +50,11 @@ test('adjust stock validates required fields', function () {
 test('can list stock movements via controller directly', function () {
     $product = Product::factory()->create();
     StockMovement::create([
-        'product_id'   => $product->id,
-        'type'         => 'adjustment',
-        'quantity'     => 5,
+        'product_id' => $product->id,
+        'type' => 'adjustment',
+        'quantity' => 5,
         'stock_before' => 0,
-        'stock_after'  => 5,
+        'stock_after' => 5,
     ]);
 
     $response = $this->get(route('inventory.index'));

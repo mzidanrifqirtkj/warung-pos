@@ -7,7 +7,6 @@ namespace App\Actions\Report;
 use App\Models\Sale;
 use App\Models\SaleItem;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 final class GenerateSalesReportAction
@@ -15,7 +14,7 @@ final class GenerateSalesReportAction
     public function execute(array $data): array
     {
         $from = Carbon::parse($data['from'])->startOfDay();
-        $to   = Carbon::parse($data['to'])->endOfDay();
+        $to = Carbon::parse($data['to'])->endOfDay();
 
         $summary = Sale::whereBetween('created_at', [$from, $to])
             ->where('status', '!=', 'cancelled')
@@ -52,10 +51,10 @@ final class GenerateSalesReportAction
             ->get();
 
         $result = [
-            'period'             => ['from' => $from->toDateString(), 'to' => $to->toDateString()],
-            'summary'            => $summary,
-            'top_products'       => $topProducts,
-            'by_payment_method'  => $byPaymentMethod,
+            'period' => ['from' => $from->toDateString(), 'to' => $to->toDateString()],
+            'summary' => $summary,
+            'top_products' => $topProducts,
+            'by_payment_method' => $byPaymentMethod,
         ];
 
         Log::info('Sales report generated', ['from' => $from, 'to' => $to]);

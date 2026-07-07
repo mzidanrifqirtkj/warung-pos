@@ -22,7 +22,7 @@ final class GetInventoryAlertsTool extends BaseTool
     public function inputSchema(): array
     {
         return [
-            'type'       => 'object',
+            'type' => 'object',
             'properties' => [
                 'limit' => ['type' => 'integer', 'description' => 'Max items to return', 'default' => 20],
             ],
@@ -41,11 +41,11 @@ final class GetInventoryAlertsTool extends BaseTool
             ->get(['id', 'name', 'sku', 'stock', 'min_stock']);
 
         return [
-            'alerts' => $products->map(fn($p) => [
-                'id'        => $p->id,
-                'name'      => $p->name,
-                'sku'       => $p->sku,
-                'stock'     => $p->stock,
+            'alerts' => $products->map(fn ($p) => [
+                'id' => $p->id,
+                'name' => $p->name,
+                'sku' => $p->sku,
+                'stock' => $p->stock,
                 'min_stock' => $p->min_stock,
             ])->toArray(),
         ];

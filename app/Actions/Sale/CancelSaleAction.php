@@ -37,15 +37,15 @@ final class CancelSaleAction
                 $product->increment('stock', $item->quantity);
 
                 StockMovement::create([
-                    'product_id'   => $product->id,
+                    'product_id' => $product->id,
                     'warehouse_id' => null,
-                    'user_id'      => $sale->user_id,
-                    'type'         => 'in',
-                    'quantity'     => $item->quantity,
+                    'user_id' => $sale->user_id,
+                    'type' => 'in',
+                    'quantity' => $item->quantity,
                     'stock_before' => $stockBefore,
-                    'stock_after'  => $stockBefore + $item->quantity,
-                    'reference'    => "cancel:{$sale->id}",
-                    'note'         => "Stock returned: cancel sale {$sale->invoice_no}",
+                    'stock_after' => $stockBefore + $item->quantity,
+                    'reference' => "cancel:{$sale->id}",
+                    'note' => "Stock returned: cancel sale {$sale->invoice_no}",
                 ]);
             }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -18,12 +19,12 @@ class CustomerController extends Controller
         ]);
     }
 
-    public function store(Request $request): \Illuminate\Http\RedirectResponse
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'nullable|email|unique:customers',
-            'phone'   => 'nullable|string|max:20',
+            'name' => 'required|string|max:255',
+            'email' => 'nullable|email|unique:customers',
+            'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string',
         ]);
 
@@ -33,13 +34,13 @@ class CustomerController extends Controller
             ->with('success', 'Pelanggan berhasil ditambahkan.');
     }
 
-    public function update(Request $request, string $id): \Illuminate\Http\RedirectResponse
+    public function update(Request $request, string $id): RedirectResponse
     {
         $customer = Customer::findOrFail($id);
         $customer->update($request->validate([
-            'name'    => 'sometimes|string|max:255',
-            'email'   => 'nullable|email|unique:customers,email,' . $id,
-            'phone'   => 'nullable|string|max:20',
+            'name' => 'sometimes|string|max:255',
+            'email' => 'nullable|email|unique:customers,email,'.$id,
+            'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string',
         ]));
 
@@ -47,7 +48,7 @@ class CustomerController extends Controller
             ->with('success', 'Pelanggan berhasil diperbarui.');
     }
 
-    public function destroy(string $id): \Illuminate\Http\RedirectResponse
+    public function destroy(string $id): RedirectResponse
     {
         Customer::findOrFail($id)->delete();
 

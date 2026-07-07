@@ -8,12 +8,13 @@ use App\Enums\PermissionEnum;
 use App\Enums\RoleEnum;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 final class RolesAndPermissions
 {
     public static function seed(): void
     {
-        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+        app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         // Create all permissions
         foreach (PermissionEnum::cases() as $perm) {

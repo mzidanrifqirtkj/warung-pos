@@ -9,11 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int   $id
- * @property int   $purchase_order_id
- * @property int   $product_id
- * @property int   $quantity_ordered
- * @property int   $quantity_received
+ * @property int $id
+ * @property int $purchase_order_id
+ * @property int $product_id
+ * @property int $quantity_ordered
+ * @property int $quantity_received
  * @property float $unit_price
  * @property float $subtotal
  */
@@ -28,10 +28,10 @@ final class PurchaseOrderItem extends Model
     ];
 
     protected $casts = [
-        'quantity_ordered'  => 'integer',
+        'quantity_ordered' => 'integer',
         'quantity_received' => 'integer',
-        'unit_price'        => 'float',
-        'subtotal'          => 'float',
+        'unit_price' => 'float',
+        'subtotal' => 'float',
     ];
 
     public function purchaseOrder(): BelongsTo

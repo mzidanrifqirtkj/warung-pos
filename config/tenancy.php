@@ -1,21 +1,28 @@
 <?php
 
-use Stancl\Tenancy\Database\Models\Tenant as BaseTenant;
+use App\Models\Tenant;
+use Stancl\Tenancy\Bootstrappers\CacheTenancyBootstrapper;
+use Stancl\Tenancy\Bootstrappers\DatabaseTenancyBootstrapper;
+use Stancl\Tenancy\Bootstrappers\QueueTenancyBootstrapper;
+use Stancl\Tenancy\Database\Models\Domain;
+use Stancl\Tenancy\Database\TenantDatabaseManagers\PostgreSQLSchemaManager;
+use Stancl\Tenancy\Features\UniversalRoutes;
+use Stancl\Tenancy\UUIDGenerator;
 
 return [
-    'tenant_model' => \App\Models\Tenant::class,
-    'id_generator' => Stancl\Tenancy\UUIDGenerator::class,
+    'tenant_model' => Tenant::class,
+    'id_generator' => UUIDGenerator::class,
 
-    'domain_model' => Stancl\Tenancy\Database\Models\Domain::class,
+    'domain_model' => Domain::class,
 
     'central_domains' => [
         env('CENTRAL_DOMAIN', 'app.toko-pos.test'),
     ],
 
     'bootstrappers' => [
-        Stancl\Tenancy\Bootstrappers\DatabaseTenancyBootstrapper::class,
-        Stancl\Tenancy\Bootstrappers\CacheTenancyBootstrapper::class,
-        Stancl\Tenancy\Bootstrappers\QueueTenancyBootstrapper::class,
+        DatabaseTenancyBootstrapper::class,
+        CacheTenancyBootstrapper::class,
+        QueueTenancyBootstrapper::class,
     ],
 
     'database' => [
@@ -24,7 +31,7 @@ return [
         'tenant_connection_name' => 'tenant',
         // Use PostgreSQL schemas: tenant_{uuid}
         'managers' => [
-            'pgsql' => Stancl\Tenancy\Database\TenantDatabaseManagers\PostgreSQLSchemaManager::class,
+            'pgsql' => PostgreSQLSchemaManager::class,
         ],
     ],
 
@@ -49,7 +56,7 @@ return [
     'features' => [
         // Stancl\Tenancy\Features\UserImpersonation::class,
         // Stancl\Tenancy\Features\TelescopeTags::class,
-        Stancl\Tenancy\Features\UniversalRoutes::class,
+        UniversalRoutes::class,
     ],
 
     'identified_using_domain' => false,

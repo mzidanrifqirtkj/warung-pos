@@ -15,13 +15,13 @@ enum RoleEnum: string
 
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::Superadmin => 'Super Administrator',
-            self::Admin      => 'Administrator',
-            self::Owner      => 'Pemilik',
-            self::Cashier    => 'Kasir',
-            self::Staff      => 'Staff',
-            self::Salesman   => 'Salesman',
+            self::Admin => 'Administrator',
+            self::Owner => 'Pemilik',
+            self::Cashier => 'Kasir',
+            self::Staff => 'Staff',
+            self::Salesman => 'Salesman',
         };
     }
 }

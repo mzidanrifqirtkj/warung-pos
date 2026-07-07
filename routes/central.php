@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Superadmin\TenantController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,12 +13,12 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('superadmin')->name('superadmin.')->middleware(['auth', 'role:superadmin'])->group(function () {
-    Route::get('/', fn() => inertia('Superadmin/Dashboard'))->name('dashboard');
+    Route::get('/', fn () => inertia('Superadmin/Dashboard'))->name('dashboard');
 
-    Route::resource('tenants', \App\Http\Controllers\Superadmin\TenantController::class);
+    Route::resource('tenants', TenantController::class);
 
     Route::prefix('tenants/{tenant}')->name('tenants.')->group(function () {
-        Route::get('settings', [\App\Http\Controllers\Superadmin\TenantController::class, 'settings'])->name('settings');
-        Route::put('features/{flag}', [\App\Http\Controllers\Superadmin\TenantController::class, 'toggleFeature'])->name('features.toggle');
+        Route::get('settings', [TenantController::class, 'settings'])->name('settings');
+        Route::put('features/{flag}', [TenantController::class, 'toggleFeature'])->name('features.toggle');
     });
 });

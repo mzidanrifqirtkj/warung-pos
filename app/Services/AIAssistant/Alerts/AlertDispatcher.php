@@ -29,6 +29,6 @@ final class AlertDispatcher
     /** Called by scheduler for all tenants. */
     public function dispatchAll(): void
     {
-        Tenant::all()->each(fn(Tenant $t) => $this->dispatchForTenant($t));
+        Tenant::all()->each(fn (Tenant $t) => $this->dispatchForTenant($t));
     }
 }

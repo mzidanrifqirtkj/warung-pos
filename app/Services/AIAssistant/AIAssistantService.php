@@ -26,7 +26,7 @@ final class AIAssistantService
     /**
      * Send a user message and return the assistant reply.
      *
-     * @param  array<string, mixed> $messages  Prior conversation turns
+     * @param  array<string, mixed>  $messages  Prior conversation turns
      * @return array{reply: string, usage: array<string, int>}
      */
     public function chat(Tenant $tenant, string $userMessage, string $sessionId): array
@@ -39,7 +39,7 @@ final class AIAssistantService
         $history[] = ['role' => 'user', 'content' => $userMessage];
 
         $systemPrompt = $this->promptBuilder->build($tenant);
-        $toolDefs = array_map(fn(BaseTool $t) => $t->definition(), $this->tools);
+        $toolDefs = array_map(fn (BaseTool $t) => $t->definition(), $this->tools);
 
         $response = $this->gateway->chat(
             systemPrompt: $systemPrompt,

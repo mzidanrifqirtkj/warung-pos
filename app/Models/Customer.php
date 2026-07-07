@@ -10,13 +10,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int         $id
- * @property string      $name
+ * @property int $id
+ * @property string $name
  * @property string|null $phone
  * @property string|null $email
  * @property string|null $address
- * @property float       $credit_limit
- * @property int         $points
+ * @property float $credit_limit
+ * @property int $points
  */
 final class Customer extends Model
 {
@@ -26,7 +26,7 @@ final class Customer extends Model
 
     protected $casts = [
         'credit_limit' => 'float',
-        'points'       => 'integer',
+        'points' => 'integer',
     ];
 
     public function sales(): HasMany
